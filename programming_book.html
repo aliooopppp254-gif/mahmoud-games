@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كتاب تعليم البرمجة — من الصفر إلى الاحتراف</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;600;700;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Sans Arabic', sans-serif;
+    background: #f5f5f0;
+    color: #2c2c2c;
+    line-height: 1.9;
+    font-size: 18px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 30px;
+}
+
+.cover {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    text-align: center;
+    padding: 120px 40px;
+    border-radius: 20px;
+    margin-bottom: 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.cover h1 {
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.cover .subtitle {
+    font-size: 24px;
+    font-weight: 300;
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+
+.cover .author {
+    font-size: 20px;
+    opacity: 0.8;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 20px;
+    display: inline-block;
+}
+
+.toc {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 60px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.toc h2 {
+    font-size: 32px;
+    color: #1a1a2e;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #0f3460;
+    padding-bottom: 10px;
+}
+
+.toc ul {
+    list-style: none;
+    padding-right: 0;
+}
+
+.toc li {
+    padding: 8px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 17px;
+}
+
+.toc li a {
+    color: #0f3460;
+    text-decoration: none;
+}
+
+.toc li a:hover {
+    color: #e94560;
+}
+
+.chapter {
+    background: white;
+    border-radius: 15px;
+    padding: 50px 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    page-break-before: always;
+}
+
+.chapter h2 {
+    font-size: 36px;
+    color: #1a1a2e;
+    margin-bottom: 10px;
+    padding-bottom: 15px;
+    border-bottom: 4px solid #e94560;
+}
+
+.chapter .chapter-num {
+    font-size: 16px;
+    color: #e94560;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.chapter h3 {
+    font-size: 24px;
+    color: #0f3460;
+    margin: 30px 0 15px;
+}
+
+.chapter p {
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+.chapter ul, .chapter ol {
+    margin: 15px 0 20px 0;
+    padding-right: 25px;
+}
+
+.chapter li {
+    margin-bottom: 8px;
+}
+
+code {
+    background: #f0f0f0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    color: #e94560;
+    direction: ltr;
+    display: inline-block;
+}
+
+pre {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 25px;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 20px 0;
+    direction: ltr;
+    text-align: left;
+    font-family: 'Courier New', monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: 15px;
+}
+
+.diagram {
+    background: #f8f9fa;
+    border: 2px solid #dee2e6;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.diagram svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.note {
+    background: #fff3cd;
+    border-right: 4px solid #ffc107;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.tip {
+    background: #d1ecf1;
+    border-right: 4px solid #17a2b8;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.warning {
+    background: #f8d7da;
+    border-right: 4px solid #dc3545;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.project-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+.project-box h3 {
+    color: white;
+    margin-top: 0;
+}
+
+.footer {
+    text-align: center;
+    padding: 40px;
+    color: #888;
+    font-size: 14px;
+}
+
+@media print {
+    body { background: white; }
+    .chapter { box-shadow: none; border: 1px solid #ddd; }
+    .cover { page-break-after: always; }
+    pre { page-break-inside: avoid; }
+}
+
+.highlight {
+    background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: right;
+}
+
+table th {
+    background: #0f3460;
+    color: white;
+}
+
+table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Cover -->
+<div class="cover">
+    <h1>كتاب تعليم البرمجة</h1>
+    <p class="subtitle">من الصفر إلى الاحتراف — Python</p>
+    <p style="font-size: 18px; opacity: 0.7; margin-bottom: 30px;">دليل شامل مع شروحات وصور توضيحية ومشاريع عملية</p>
+    <p class="author">تأليف: محمود</p>
+</div>
+
+<!-- Table of Contents -->
+<div class="toc">
+    <h2>📋 فهرس المحتويات</h2>
+    <ul>
+        <li><a href="#ch1">الفصل 1: ما هي البرمجة؟</a></li>
+        <li><a href="#ch2">الفصل 2: تثبيت البيئة</a></li>
+        <li><a href="#ch3">الفصل 3: أول برنامج</a></li>
+        <li><a href="#ch4">الفصل 4: المتغيرات</a></li>
+        <li><a href="#ch5">الفصل 5: العمليات</a></li>
+        <li><a href="#ch6">الفصل 6: الإدخال والإخراج</a></li>
+        <li><a href="#ch7">الفصل 7: الشروط</a></li>
+        <li><a href="#ch8">الفصل 8: الحلقات</a></li>
+        <li><a href="#ch9">الفصل 9: القوائم</a></li>
+        <li><a href="#ch10">الفصل 10: القواميس</a></li>
+        <li><a href="#ch11">الفصل 11: الدوال</a></li>
+        <li><a href="#ch12">الفصل 12: البرمجة الكائنية (OOP)</a></li>
+        <li><a href="#ch13">الفصل 13: معالجة الأخطاء</a></li>
+        <li><a href="#ch14">الفصل 14: التعامل مع الملفات</a></li>
+        <li><a href="#ch15">الفصل 15: مشاريع عملية</a></li>
+        <li><a href="#ch16">الفصل 16: خارطة الطريق</a></li>
+    </ul>
+</div>
+
+<!-- Chapter 1 -->
+<div class="chapter" id="ch1">
+    <p class="chapter-num">الفصل الأول</p>
+    <h2>ما هي البرمجة؟</h2>
+    
+    <p>البرمجة هي <span class="highlight">فن إعطاء تعليمات للحاسوب</span> لحل مشكلات أو أداء مهام. الحاسوب لا "يفكر" — он ينفذ تعليماتك حرفياً.</p>
+    
+    <div class="diagram">
+        <svg width="600" height="200" viewBox="0 0 600 200">
+            <rect x="20" y="60" width="160" height="80" rx="15" fill="#0f3460" />
+            <text x="100" y="105" text-anchor="middle" fill="white" font-size="18" font-family="Noto Sans Arabic">المبرمج</text>
+            <rect x="220" y="60" width="160" height="80" rx="15" fill="#e94560" />
+            <text x="300" y="105" text-anchor="middle" fill="white" font-size="18" font-family="Noto Sans Arabic">الكود</text>
+            <rect x="420" y="60" width="160" height="80" rx="15" fill="#16213e" />
+            <text x="500" y="105" text-anchor="middle" fill="white" font-size="18" font-family="Noto Sans Arabic">الحاسوب</text>
+            <line x1="180" y1="100" x2="220" y2="100" stroke="#333" stroke-width="3" marker-end="url(#arrow)" />
+            <line x1="380" y1="100" x2="420" y2="100" stroke="#333" stroke-width="3" marker-end="url(#arrow)" />
+            <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+                </marker>
+            </defs>
+        </svg>
+        <p style="margin-top: 15px; color: #666;">المبرمج يكتب الكود → الحاسوب ينفذه</p>
+    </div>
+
+    <h3>لماذا Python؟</h3>
+    <ul>
+        <li><strong>سهلة التعلم:</strong> syntax بسيط وقريب من اللغة الإنجليزية</li>
+        <li><strong>متعددة الاستخدام:</strong> ويب، بيانات، ذكاء اصطناعي، أمن سيبراني</li>
+        <li><strong>مكتبات ضخمة:</strong> آلاف المكتبات الجاهزة</li>
+        <li><strong>مجتمع كبير:</strong> إجابات لكل مشكلة على Stack Overflow</li>
+    </ul>
+
+    <div class="tip">
+        💡 <strong>نصيحة:</strong> لا تحفظ syntax — افهم المفاهيم. Google و Stack Overflow أصدقاؤك.
+    </div>
+</div>
+
+<!-- Chapter 2 -->
+<div class="chapter" id="ch2">
+    <p class="chapter-num">الفصل الثاني</p>
+    <h2>تثبيت البيئة</h2>
+    
+    <h3>الخطوة 1: تثبيت Python</h3>
+    <ol>
+        <li>اذهب إلى <strong>python.org</strong></li>
+        <li>حمّل أحدث إصدار (3.11+)</li>
+        <li>شغّل المثبت — <strong>⚠ تأكد من تفعيل "Add Python to PATH"</strong></li>
+        <li>تحقق: افتح Terminal واكتب <code>python --version</code></li>
+    </ol>
+
+    <h3>الخطوة 2: تثبيت VS Code</h3>
+    <ol>
+        <li>اذهب إلى <strong>code.visualstudio.com</strong></li>
+        <li>حمّل وثبت</li>
+        <li>ثبت إضافة "Python" (من Microsoft)</li>
+        <li>ثبت إضافة "Pylance" (لـ IntelliSense)</li>
+    </ol>
+
+    <div class="diagram">
+        <svg width="500" height="150" viewBox="0 0 500 150">
+            <rect x="10" y="30" width="140" height="90" rx="10" fill="#3776ab" />
+            <text x="80" y="80" text-anchor="middle" fill="white" font-size="16" font-family="Noto Sans Arabic">Python</text>
+            <rect x="180" y="30" width="140" height="90" rx="10" fill="#007acc" />
+            <text x="250" y="80" text-anchor="middle" fill="white" font-size="16" font-family="Noto Sans Arabic">VS Code</text>
+            <rect x="350" y="30" width="140" height="90" rx="10" fill="#e94560" />
+            <text x="420" y="80" text-anchor="middle" fill="white" font-size="16" font-family="Noto Sans Arabic">Terminal</text>
+            <line x1="150" y1="75" x2="180" y2="75" stroke="#333" stroke-width="2" />
+            <line x1="320" y1="75" x2="350" y2="75" stroke="#333" stroke-width="2" />
+        </svg>
+        <p style="margin-top: 10px; color: #666;">Python + VS Code + Terminal = بيئة تطوير كاملة</p>
+    </div>
+</div>
+
+<!-- Chapter 3 -->
+<div class="chapter" id="ch3">
+    <p class="chapter-num">الفصل الثالث</p>
+    <h2>أول برنامج</h2>
+    
+    <p>أنشئ ملفاً باسم <code>hello.py</code> واكتب:</p>
+    
+    <pre><code>print("مرحباً بالعالم!")</code></pre>
+    
+    <p>شغّل في Terminal:</p>
+    <pre><code>python hello.py</code></pre>
+    
+    <p>الناتج:</p>
+    <pre><code>مرحباً بالعالم!</code></pre>
+
+    <div class="note">
+        📝 <strong>ملاحظة:</strong> <code>print()</code> هي دالة (function) مدمجة (built-in) في Python. تطبع النص على الشاشة.
+    </div>
+
+    <h3>التعليقات (Comments)</h3>
+    <pre><code># هذا تعليق — Python يتجاهله
+print("hello")  # تعليق في نهاية السطر
+
+"""
+هذا تعليق
+متعدد الأسطر
+"""</code></pre>
+</div>
+
+<!-- Chapter 4 -->
+<div class="chapter" id="ch4">
+    <p class="chapter-num">الفصل الرابع</p>
+    <h2>المتغيرات (Variables)</h2>
+    
+    <p>المتغير هو <span class="highlight">صندوق تخزن فيه قيمة</span>. في Python، لا تحتاج لتحديد نوع المتغير — Python يكتشفه تلقائياً.</p>
+
+    <pre><code>name = "محمود"        # نص (str)
+age = 25              # عدد صحيح (int)
+price = 99.5          # عدد عشري (float)
+is_active = True      # منطقي (bool)
+nothing = None        # لا شيء (NoneType)</code></pre>
+
+    <div class="diagram">
+        <svg width="500" height="180" viewBox="0 0 500 180">
+            <rect x="50" y="20" width="120" height="50" rx="8" fill="#e94560" />
+            <text x="110" y="50" text-anchor="middle" fill="white" font-size="16" font-family="Noto Sans Arabic">name</text>
+            <rect x="50" y="80" width="120" height="50" rx="8" fill="#f0f0f0" stroke="#333" />
+            <text x="110" y="110" text-anchor="middle" fill="#333" font-size="16" font-family="Noto Sans Arabic">"محمود"</text>
+            <line x1="110" y1="70" x2="110" y2="80" stroke="#333" stroke-width="2" />
+            
+            <rect x="200" y="20" width="120" height="50" rx="8" fill="#0f3460" />
+            <text x="260" y="50" text-anchor="middle" fill="white" font-size="16" font-family="Noto Sans Arabic">age</text>
+            <rect x="200" y="80" width="120" height="50" rx="8" fill="#f0f0f0" stroke="#333" />
+            <text x="260" y="110" text-anchor="middle" fill="#333" font-size="16" font-family="Noto Sans Arabic">25</text>
+            <line x1="260" y1="70" x2="260" y2="80" stroke="#333" stroke-width="2" />
+            
+            <rect x="350" y="20" width="120" height="50" rx="8" fill="#16213e" />
+            <text x="410" y="50" text-anchor="middle" fill="white" font-size="16" font-family="Noto Sans Arabic">price</text>
+            <rect x="350" y="80" width="120" height="50" rx="8" fill="#f0f0f0" stroke="#333" />
+            <text x="410" y="110" text-anchor="middle" fill="#333" font-size="16" font-family="Noto Sans Arabic">99.5</text>
+            <line x1="410" y1="70" x2="410" y2="80" stroke="#333" stroke-width="2" />
+        </svg>
+        <p style="margin-top: 10px; color: #666;">المتغير = اسم + قيمة</p>
+    </div>
+
+    <h3>قواعد تسمية المتغيرات</h3>
+    <table>
+        <tr><th>صحيح ✅</th><th>خطأ ❌</th></tr>
+        <tr><td><code>user_name</code></td><td><code>user-name</code> (شرطة)</td></tr>
+        <tr><td><code>age2</code></td><td><code>2age</code> (يبدأ برقم)</td></tr>
+        <tr><td><code>_private</code></td><td><code>class</code> (كلمة محجوزة)</td></tr>
+        <tr><td><code>firstName</code></td><td><code>first name</code> (مسافة)</td></tr>
+    </table>
+</div>
+
+<!-- Chapter 5 -->
+<div class="chapter" id="ch5">
+    <p class="chapter-num">الفصل الخامس</p>
+    <h2>العمليات (Operators)</h2>
+    
+    <h3>العمليات الحسابية</h3>
+    <pre><code>a, b = 10, 3
+print(a + b)   # 13  (جمع)
+print(a - b)   # 7   (طرح)
+print(a * b)   # 30  (ضرب)
+print(a / b)   # 3.333 (قسمة)
+print(a // b)  # 3   (قسمة صحيحة)
+print(a % b)   # 1   (باقي القسمة)
+print(a ** b)  # 1000 (أس)</code></pre>
+
+    <h3>العمليات المقارنة</h3>
+    <pre><code>x = 5
+print(x == 5)   # True  (يساوي)
+print(x != 3)   # True  (لا يساوي)
+print(x > 3)    # True  (أكبر من)
+print(x < 10)   # True  (أصغر من)
+print(x >= 5)   # True  (أكبر أو يساوي)
+print(x <= 4)   # False (أصغر أو يساوي)</code></pre>
+
+    <h3>العمليات المنطقية</h3>
+    <pre><code>print(True and False)   # False
+print(True or False)    # True
+print(not True)         # False
+
+# مثال عملي
+age = 20
+has_id = True
+if age >= 18 and has_id:
+    print("مسموح بالدخول")</code></pre>
+</div>
+
+<!-- Chapter 6 -->
+<div class="chapter" id="ch6">
+    <p class="chapter-num">الفصل السادس</p>
+    <h2>الإدخال والإخراج</h2>
+    
+    <pre><code>name = input("اكتب اسمك: ")
+print("مرحباً", name)
+
+# تحويل نوع الإدخال
+age = int(input("اكتب عمرك: "))
+print(f"عمرك بعد 5 سنوات: {age + 5}")
+
+# f-strings (تنسيق)
+name = "محمود"
+age = 25
+print(f"اسمي {name} وعمري {age} سنة")
+print(f"السعر: {99.5:.2f} دولار")  # 99.50</code></pre>
+
+    <div class="tip">
+        💡 <strong>f-strings</strong> هي أفضل طريقة لتنسيق النصوص في Python 3.6+.
+    </div>
+</div>
+
+<!-- Chapter 7 -->
+<div class="chapter" id="ch7">
+    <p class="chapter-num">الفصل السابع</p>
+    <h2>الشروط (if, elif, else)</h2>
+    
+    <pre><code>score = int(input("درجتك: "))
+
+if score >= 90:
+    print("ممتاز 🏆")
+elif score >= 70:
+    print("جيد جداً 👍")
+elif score >= 50:
+    print("جيد ✅")
+else:
+    print("راسب ❌")</code></pre>
+
+    <div class="diagram">
+        <svg width="500" height="250" viewBox="0 0 500 250">
+            <rect x="180" y="10" width="140" height="40" rx="8" fill="#0f3460" />
+            <text x="250" y="35" text-anchor="middle" fill="white" font-size="14" font-family="Noto Sans Arabic">score >= 90?</text>
+            <line x1="250" y1="50" x2="250" y2="80" stroke="#333" stroke-width="2" />
+            <text x="260" y="70" fill="#28a745" font-size="12">نعم</text>
+            <rect x="180" y="80" width="140" height="35" rx="8" fill="#28a745" />
+            <text x="250" y="102" text-anchor="middle" fill="white" font-size="14" font-family="Noto Sans Arabic">ممتاز</text>
+            <line x1="250" y1="50" x2="100" y2="80" stroke="#333" stroke-width="2" />
+            <text x="160" y="70" fill="#dc3545" font-size="12">لا</text>
+            <rect x="30" y="80" width="140" height="35" rx="8" fill="#ffc107" />
+            <text x="100" y="102" text-anchor="middle" fill="#333" font-size="14" font-family="Noto Sans Arabic">score >= 70?</text>
+        </svg>
+        <p style="margin-top: 10px; color: #666;">مخطط تدفق الشروط</p>
+    </div>
+
+    <h3>الشروط المختصرة (Ternary)</h3>
+    <pre><code>age = 20
+status = "بالغ" if age >= 18 else "قاصر"
+print(status)  # بالغ</code></pre>
+</div>
+
+<!-- Chapter 8 -->
+<div class="chapter" id="ch8">
+    <p class="chapter-num">الفصل الثامن</p>
+    <h2>الحلقات (Loops)</h2>
+    
+    <h3>حلقة for</h3>
+    <pre><code>for i in range(1, 6):
+    print("الرقم:", i)
+
+# التكرار على قائمة
+fruits = ["تفاح", "موز", "عنب"]
+for fruit in fruits:
+    print(fruit)
+
+# enumerate — للحصول على الفهرس والقيمة
+for idx, fruit in enumerate(fruits):
+    print(f"{idx}: {fruit}")</code></pre>
+
+    <h3>حلقة while</h3>
+    <pre><code>counter = 1
+while counter <= 5:
+    print("العداد:", counter)
+    counter += 1
+
+# break و continue
+for i in range(10):
+    if i == 5:
+        break      # إيقاف الحلقة
+    if i == 2:
+        continue   # تخطي هذا التكرار
+    print(i)</code></pre>
+</div>
+
+<!-- Chapter 9 -->
+<div class="chapter" id="ch9">
+    <p class="chapter-num">الفصل التاسع</p>
+    <h2>القوائم (Lists)</h2>
+    
+    <pre><code>fruits = ["تفاح", "موز", "عنب"]
+
+# إضافة
+fruits.append("مانجو")          # في النهاية
+fruits.insert(1, "برتقال")     # في موضع محدد
+
+# حذف
+fruits.remove("موز")            # حذف بالقيمة
+del fruits[0]                   # حذف بالفهرس
+last = fruits.pop()             # حذف وإرجاع آخر عنصر
+
+# الوصول
+print(fruits[0])               # أول عنصر
+print(fruits[-1])              # آخر عنصر
+print(fruits[1:3])             # شريحة (slice)
+
+# معلومات
+print(len(fruits))             # الطول
+print("تفاح" in fruits)        # هل موجود؟
+
+# ترتيب
+numbers = [3, 1, 4, 1, 5]
+numbers.sort()                 # ترتيب تصاعدي
+numbers.reverse()              # عكس
+print(sorted(numbers))         # نسخة مرتبة</code></pre>
+
+    <div class="diagram">
+        <svg width="600" height="120" viewBox="0 0 600 120">
+            <text x="300" y="25" text-anchor="middle" fill="#333" font-size="16" font-family="Noto Sans Arabic">fruits = ["تفاح", "موز", "عنب", "مانجو"]</text>
+            <rect x="60" y="40" width="100" height="50" rx="8" fill="#e94560" />
+            <text x="110" y="70" text-anchor="middle" fill="white" font-size="14" font-family="Noto Sans Arabic">تفاح</text>
+            <text x="110" y="105" text-anchor="middle" fill="#666" font-size="12">[0]</text>
+            <rect x="180" y="40" width="100" height="50" rx="8" fill="#0f3460" />
+            <text x="230" y="70" text-anchor="middle" fill="white" font-size="14" font-family="Noto Sans Arabic">موز</text>
+            <text x="230" y="105" text-anchor="middle" fill="#666" font-size="12">[1]</text>
+            <rect x="300" y="40" width="100" height="50" rx="8" fill="#16213e" />
+            <text x="350" y="70" text-anchor="middle" fill="white" font-size="14" font-family="Noto Sans Arabic">عنب</text>
+            <text x="350" y="105" text-anchor="middle" fill="#666" font-size="12">[2]</text>
+            <rect x="420" y="40" width="100" height="50" rx="8" fill="#28a745" />
+            <text x="470" y="70" text-anchor="middle" fill="white" font-size="14" font-family="Noto Sans Arabic">مانجو</text>
+            <text x="470" y="105" text-anchor="middle" fill="#666" font-size="12">[3]</text>
+        </svg>
+        <p style="margin-top: 10px; color: #666;">القوائم مفهرسة من 0</p>
+    </div>
+</div>
+
+<!-- Chapter 10 -->
+<div class="chapter" id="ch10">
+    <p class="chapter-num">الفصل العاشر</p>
+    <h2>القواميس (Dictionaries)</h2>
+    
+    <p>القواميس تخزن بيانات <span class="highlight">مفتاح: قيمة</span> (key: value). مثل قاموس حقيقي — بحث بالكلمة (المفتاح) للحصول على المعنى (القيمة).</p>
+
+    <pre><code>user = {
+    "name": "محمود",
+    "age": 25,
+    "city": "القاهرة",
+    "skills": ["Python", "Security"]
+}
+
+# الوصول
+print(user["name"])           # محمود
+print(user.get("email", "N/A"))  # N/A (افتراضي)
+
+# إضافة/تعديل
+user["email"] = "m@example.com"
+user["age"] = 26
+
+# حذف
+del user["city"]
+removed = user.pop("email")
+
+# التكرار
+for key, value in user.items():
+    print(f"{key}: {value}")
+
+for key in user.keys():
+    print(key)
+
+for value in user.values():
+    print(value)</code></pre>
+</div>
+
+<!-- Chapter 11 -->
+<div class="chapter" id="ch11">
+    <p class="chapter-num">الفصل الحادي عشر</p>
+    <h2>الدوال (Functions)</h2>
+    
+    <p>الدوال هي <span class="highlight">كتل كود قابلة لإعادة الاستخدام</span>. تكتب مرة، وتستدعيها مرات.</p>
+
+    <pre><code>def greet(name, greeting="مرحباً"):
+    """دالة ترحيب"""
+    return f"{greeting} {name}"
+
+# استدعاء
+print(greet("أحمد"))              # مرحباً أحمد
+print(greet("سارة", "أهلاً"))     # أهلاً سارة
+
+# *args — عدد غير محدد من المعاملات
+def add(*args):
+    return sum(args)
+
+print(add(1, 2, 3, 4, 5))  # 15
+
+# **kwargs — معاملات مسماة
+def info(**kwargs):
+    for k, v in kwargs.items():
+        print(f"{k}: {v}")
+
+info(name="محمود", age=25, city="القاهرة")</code></pre>
+
+    <div class="tip">
+        💡 <strong>Docstrings:</strong> استخدم <code>"""..."""</code> لتوثيق الدوال. هذا يساعد الآخرين (ونفسك لاحقاً) على فهم الكود.
+    </div>
+</div>
+
+<!-- Chapter 12 -->
+<div class="chapter" id="ch12">
+    <p class="chapter-num">الفصل الثاني عشر</p>
+    <h2>البرمجة الكائنية (OOP)</h2>
+    
+    <p>OOP = <span class="highlight">Object-Oriented Programming</span>. تنظيم الكود في "كائنات" (objects) تحتوي على بيانات (attributes) وسلوكيات (methods).</p>
+
+    <div class="diagram">
+        <svg width="500" height="200" viewBox="0 0 500 200">
+            <rect x="50" y="20" width="400" height="160" rx="15" fill="#f8f9fa" stroke="#0f3460" stroke-width="3" />
+            <text x="250" y="50" text-anchor="middle" fill="#0f3460" font-size="20" font-weight="bold" font-family="Noto Sans Arabic">صنف (Class): Car</text>
+            <line x1="50" y1="65" x2="450" y2="65" stroke="#0f3460" stroke-width="2" />
+            <text x="70" y="90" fill="#333" font-size="16" font-family="Noto Sans Arabic">📋 Attributes (بيانات):</text>
+            <text x="90" y="115" fill="#666" font-size="14" font-family="Noto Sans Arabic">• brand (العلامة)</text>
+            <text x="90" y="135" fill="#666" font-size="14" font-family="Noto Sans Arabic">• year (السنة)</text>
+            <text x="90" y="155" fill="#666" font-size="14" font-family="Noto Sans Arabic">• speed (السرعة)</text>
+            <text x="280" y="90" fill="#333" font-size="16" font-family="Noto Sans Arabic">⚙️ Methods (سلوكيات):</text>
+            <text x="300" y="115" fill="#666" font-size="14" font-family="Noto Sans Arabic">• accelerate()</text>
+            <text x="300" y="135" fill="#666" font-size="14" font-family="Noto Sans Arabic">• brake()</text>
+            <text x="300" y="155" fill="#666" font-size="14" font-family="Noto Sans Arabic">• __str__()</text>
+        </svg>
+        <p style="margin-top: 10px; color: #666;">الصنف = قالب، الكائن = نسخة من القالب</p>
+    </div>
+
+    <pre><code>class Car:
+    def __init__(self, brand, year):
+        self.brand = brand
+        self.year = year
+        self.speed = 0
+
+    def accelerate(self, amount):
+        self.speed += amount
+        return self.speed
+
+    def __str__(self):
+        return f"{self.brand} ({self.year}) — {self.speed} km/h"
+
+# إنشاء كائنات
+car1 = Car("تويوتا", 2020)
+car2 = Car("BMW", 2023)
+
+car1.accelerate(50)
+print(car1)  # تويوتا (2020) — 50 km/h
+print(car2)  # BMW (2023) — 0 km/h</code></pre>
+
+    <h3>الوراثة (Inheritance)</h3>
+    <pre><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+    def speak(self):
+        return "..."
+
+class Dog(Animal):
+    def speak(self):
+        return f"{self.name}: woof! 🐕"
+
+class Cat(Animal):
+    def speak(self):
+        return f"{self.name}: meow! 🐈"
+
+for animal in [Dog("ريكس"), Cat("مياو")]:
+    print(animal.speak())</code></pre>
+</div>
+
+<!-- Chapter 13 -->
+<div class="chapter" id="ch13">
+    <p class="chapter-num">الفصل الثالث عشر</p>
+    <h2>معالجة الأخطاء (Exceptions)</h2>
+    
+    <pre><code>try:
+    num = int(input("رقم: "))
+    result = 100 / num
+except ValueError:
+    print("أدخل رقمًا صحيحًا")
+except ZeroDivisionError:
+    print("لا يمكن القسمة على صفر")
+except Exception as e:
+    print(f"خطأ: {e}")
+else:
+    print(f"النتيجة: {result}")
+finally:
+    print("انتهى — يُنفّذ دائماً")</code></pre>
+
+    <div class="warning">
+        ⚠️ <strong>تحذير:</strong> لا تستخدم <code>except:</code> (بدون نوع) — يخفي الأخطاء الحقيقية. حدد نوع الخطأ دائماً.
+    </div>
+</div>
+
+<!-- Chapter 14 -->
+<div class="chapter" id="ch14">
+    <p class="chapter-num">الفصل الرابع عشر</p>
+    <h2>التعامل مع الملفات</h2>
+    
+    <pre><code># كتابة
+with open("data.txt", "w", encoding="utf-8") as f:
+    f.write("سطر أول\nسطر ثاني\n")
+
+# قراءة
+with open("data.txt", "r", encoding="utf-8") as f:
+    content = f.read()
+    print(content)
+
+# إضافة
+with open("data.txt", "a", encoding="utf-8") as f:
+    f.write("سطر ثالث\n")
+
+# قراءة سطرًا سطرًا
+with open("data.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())
+
+# JSON
+import json
+data = {"name": "محمود", "age": 25}
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
+
+with open("data.json", "r", encoding="utf-8") as f:
+    loaded = json.load(f)
+    print(loaded)</code></pre>
+
+    <div class="note">
+        📝 <strong>with statement:</strong> يغلق الملف تلقائياً حتى لو حدث خطأ. استخدمه دائماً.
+    </div>
+</div>
+
+<!-- Chapter 15 -->
+<div class="chapter" id="ch15">
+    <p class="chapter-num">الفصل الخامس عشر</p>
+    <h2>مشاريع عملية</h2>
+
+    <div class="project-box">
+        <h3>🚀 مشروع 1: آلة حاسبة</h3>
+    </div>
+    <pre><code>def calculator():
+    while True:
+        expr = input("أدخل عملية (أو 'exit'): ")
+        if expr.lower() == "exit":
+            break
+        try:
+            print(f"= {eval(expr)}")
+        except Exception as e:
+            print(f"خطأ: {e}")
+
+calculator()</code></pre>
+
+    <div class="project-box">
+        <h3>🚀 مشروع 2: مدير مهام (CLI)</h3>
+    </div>
+    <pre><code>import json, os
+
+FILE = "tasks.json"
+
+def load():
+    if os.path.exists(FILE):
+        with open(FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return []
+
+def save(tasks):
+    with open(FILE, "w", encoding="utf-8") as f:
+        json.dump(tasks, f, ensure_ascii=False, indent=2)
+
+def main():
+    tasks = load()
+    while True:
+        print("\n1. إضافة  2. عرض  3. حذف  4. خروج")
+        choice = input("اختيار: ")
+        if choice == "1":
+            t = input("المهمة: ")
+            tasks.append({"task": t, "done": False})
+            save(tasks)
+        elif choice == "2":
+            for i, t in enumerate(tasks, 1):
+                status = "✓" if t["done"] else "✗"
+                print(f"{i}. [{status}] {t['task']}")
+        elif choice == "3":
+            idx = int(input("رقم: ")) - 1
+            if 0 <= idx < len(tasks):
+                tasks.pop(idx)
+                save(tasks)
+        elif choice == "4":
+            break
+
+main()</code></pre>
+
+    <div class="project-box">
+        <h3>🚀 مشروع 3: Web Scraper</h3>
+    </div>
+    <pre><code>import requests
+from bs4 import BeautifulSoup
+
+def scrape(url):
+    r = requests.get(url, timeout=10)
+    soup = BeautifulSoup(r.text, "html.parser")
+    title = soup.title.string if soup.title else "No title"
+    links = [a["href"] for a in soup.find_all("a", href=True)]
+    return {"title": title, "links": links[:20]}
+
+result = scrape("https://example.com")
+print(result["title"])
+for link in result["links"]:
+    print(link)</code></pre>
+</div>
+
+<!-- Chapter 16 -->
+<div class="chapter" id="ch16">
+    <p class="chapter-num">الفصل السادس عشر</p>
+    <h2>خارطة الطريق</h2>
+    
+    <h3>بعد هذا الكتاب:</h3>
+    <table>
+        <tr><th>المجال</th><th>التقنيات</th></tr>
+        <tr><td>تطوير الويب</td><td>HTML, CSS, JavaScript, React, Node.js</td></tr>
+        <tr><td>علوم البيانات</td><td>NumPy, Pandas, Matplotlib, Scikit-learn</td></tr>
+        <tr><td>الذكاء الاصطناعي</td><td>TensorFlow, PyTorch, LLMs</td></tr>
+        <tr><td>الأمن السيبراني</td><td>Web Exploitation, Reverse Engineering</td></tr>
+        <tr><td>تطوير الألعاب</td><td>Pygame, Unity (C#)</td></tr>
+        <tr><td>الأنظمة</td><td>Linux, Docker, Kubernetes</td></tr>
+    </table>
+
+    <h3>نصائح أخيرة:</h3>
+    <ul>
+        <li>📅 تدرب يومياً (30 دقيقة على الأقل)</li>
+        <li>📖 اقرأ كود الآخرين (GitHub)</li>
+        <li>🔨 ابنِ مشاريع حقيقية</li>
+        <li>❌ لا تخف من الأخطاء — هي معلمك الأفضل</li>
+        <li>👥 انضم لمجتمعات (Discord, Reddit, Stack Overflow)</li>
+    </ul>
+
+    <div class="tip" style="text-align: center; font-size: 20px; padding: 30px;">
+        🎯 <strong>البرمجة رحلة، وليس وجهة.</strong><br>
+        كل سطر كود تكتبه يقربك من هدفك.<br>
+        استمر، وستصل. 🚀
+    </div>
+</div>
+
+<div class="footer">
+    <p>كتاب تعليم البرمجة — من الصفر إلى الاحتراف</p>
+    <p>تأليف: محمود | 2024</p>
+    <p>لتحويل إلى PDF: افتح في المتصفح → Ctrl+P → Save as PDF</p>
+</div>
+
+</div>
+</body>
+</html>
