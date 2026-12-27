@@ -4,6 +4,9 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -50,18 +53,16 @@ public class Main extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(16, 16, 16, 16);
+        root.setBackgroundColor(0xFF121212);
 
         LinearLayout top = new LinearLayout(this);
         top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
 
-        Button btnNew = new Button(this);
-        btnNew.setText("جديد");
-        Button btnOpen = new Button(this);
-        btnOpen.setText("فتح");
-        Button btnSave = new Button(this);
-        btnSave.setText("حفظ");
-        Button btnRun = new Button(this);
-        btnRun.setText("تشغيل");
+        Button btnNew = makeButton("جديد", 0xFF3700B3);
+        Button btnOpen = makeButton("فتح", 0xFF3700B3);
+        Button btnSave = makeButton("حفظ", 0xFF3700B3);
+        Button btnRun = makeButton("تشغيل", 0xFF03DAC6);
 
         top.addView(btnNew);
         top.addView(btnOpen);
@@ -71,7 +72,8 @@ public class Main extends Activity {
 
         langSpinner = new Spinner(this);
         ArrayAdapter<String> ad = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_dropdown_item, langs);
+                android.R.layout.simple_spinner_item, langs);
+        ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         langSpinner.setAdapter(ad);
         root.addView(langSpinner);
 
@@ -81,22 +83,29 @@ public class Main extends Activity {
         editor.setMinLines(15);
         editor.setHorizontallyScrolling(true);
         editor.setText("أهلاً بك في محرر الأكواد\nاكتب كودك هنا...");
+        editor.setTextColor(0xFFFFFFFF);
+        editor.setBackgroundColor(0xFF1E1E1E);
+        editor.setPadding(12, 12, 12, 12);
         root.addView(editor);
 
         stats = new TextView(this);
         stats.setText("أسطر: 1 | كلمات: 0 | أحرف: 0");
+        stats.setTextColor(0xFF03DAC6);
+        stats.setGravity(Gravity.END);
         root.addView(stats);
 
         status = new TextView(this);
-        status.setText("جاهز");
+        status.setText("محرر أكواد متعدد اللغات — جاهز");
+        status.setTextColor(0xFFBB86FC);
+        status.setGravity(Gravity.END);
         root.addView(status);
 
         setContentView(root);
 
-        editor.addTextChangedListener(new android.text.TextWatcher() {
+        editor.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             public void onTextChanged(CharSequence s, int a, int b, int c) { updateStats(); }
-            public void afterTextChanged(android.text.Editable s) {}
+            public void afterTextChanged(Editable s) {}
         });
 
         btnNew.setOnClickListener(v -> {
@@ -133,6 +142,15 @@ public class Main extends Activity {
 
         updateStats();
         status.setText("محرر أكواد متعدد اللغات — جاهز");
+    }
+
+    private Button makeButton(String text, int color) {
+        Button b = new Button(this);
+        b.setText(text);
+        b.setTextColor(0xFFFFFFFF);
+        b.setBackgroundColor(color);
+        b.setPadding(12, 8, 12, 8);
+        return b;
     }
 
     private void saveAs() {
