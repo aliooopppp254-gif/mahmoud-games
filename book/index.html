@@ -1,0 +1,2755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أساسيات الحوسبة والتفكير المنطقي — الكتاب الكامل</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Amiri:wght@400;700&display=swap');
+
+        :root {
+            --primary: #1a237e;
+            --primary-dark: #0d1a5c;
+            --secondary: #546e7a;
+            --accent: #ff6f00;
+            --light: #f5f5f5;
+            --dark: #212121;
+            --success: #2e7d32;
+            --warning: #f9a825;
+            --danger: #c62828;
+            --info: #0288d1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', 'Amiri', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8eaf6 100%);
+            color: var(--dark);
+            line-height: 1.8;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 40px rgba(26, 35, 126, 0.3);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        header .meta {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        nav a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        nav a:hover {
+            background: var(--light);
+            border-bottom: 2px solid var(--accent);
+            color: var(--primary-dark);
+        }
+
+        /* Chapters */
+        .chapter {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .chapter:hover {
+            transform: translateY(-5px);
+        }
+
+        .chapter-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #3f51b5 100%);
+            color: white;
+            padding: 25px;
+            position: relative;
+        }
+
+        .chapter-header h2 {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .chapter-header .chapter-desc {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .chapter-content {
+            padding: 30px;
+        }
+
+        /* Terms */
+        .term-box {
+            background: #e8eaf6;
+            border-left: 5px solid var(--primary);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .term-ar {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .term-en {
+            color: var(--secondary);
+            font-style: italic;
+            margin-left: 10px;
+        }
+
+        .term-pron {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        tr:hover {
+            background: #e3f2fd;
+        }
+
+        /* Images */
+        .image-placeholder {
+            background: linear-gradient(135deg, #eceff1 0%, #cfd8dc 100%);
+            border: 2px dashed var(--secondary);
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            margin: 25px 0;
+            color: var(--secondary);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .image-placeholder::before {
+            content: "📷";
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            font-style: italic;
+            color: var(--secondary);
+        }
+
+        /* Exercises */
+        .exercise {
+            background: #fff3e0;
+            border-left: 5px solid var(--warning);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .exercise h4 {
+            color: var(--warning);
+            margin-bottom: 10px;
+        }
+
+        .exercise ol, .exercise ul {
+            margin-right: 25px;
+            margin-bottom: 15px;
+        }
+
+        .answer {
+            background: #e8f5e9;
+            border-left: 5px solid var(--success);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 10px 10px 0;
+            display: none;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        .toggle-answer {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .toggle-answer:hover {
+            background: var(--success-dark, #1b5e20);
+        }
+
+        /* Glossary */
+        .glossary-table {
+            font-size: 0.95rem;
+        }
+
+        .glossary-table th {
+            background: var(--secondary);
+        }
+
+        /* Code blocks */
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        code {
+            background: #e0e0e0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        .badge-primary { background: var(--primary); color: white; }
+        .badge-secondary { background: var(--secondary); color: white; }
+        .badge-accent { background: var(--accent); color: white; }
+        .badge-info { background: var(--info); color: white; }
+        .badge-success { background: var(--success); color: white; }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            border-radius: 50px 50px 0 0;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            nav ul {
+                flex-direction: column;
+            }
+            nav li {
+                min-width: auto;
+            }
+            .chapter-header h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body { background: white; }
+            .chapter { box-shadow: none; border: 1px solid #ddd; }
+            nav, .toggle-answer { display: none; }
+            .answer { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>أساسيات الحوسبة والتفكير المنطقي</h1>
+        <div class="subtitle">Computer Fundamentals & Logical Thinking — Complete Edition</div>
+        <div class="meta">
+            <span class="badge badge-primary">المبتدئين</span>
+            <span class="badge badge-secondary">عربي + إنجليزي</span>
+            <span class="badge badge-accent">PDF Ready</span>
+            <span class="badge badge-info">تمارين + إجابات</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#part1">الجزء الأول: أساسيات الكمبيوتر</a></li>
+            <li><a href="#part2">الجزء الثاني: مهارات الكمبيوتر</a></li>
+            <li><a href="#part3">الجزء الثالث: التفكير المنطقي</a></li>
+            <li><a href="#part4">الجزء الرابع: الخوارزميات</a></li>
+            <li><a href="#part5">الجزء الخامس: المخططات الانسيابية</a></li>
+            <li><a href="#glossary">المصطلحات</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- PART 1 -->
+    <section id="part1">
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 1: ما هو الكمبيوتر؟</h2>
+                <div class="chapter-desc">What is a Computer? — تعريف الكمبيوتر ومكوناته الأساسية</div>
+            </div>
+            <div class="chapter-content">
+                <p><span class="term-ar">الكمبيوتر</span> <span class="term-en">(Computer)</span> <span class="term-pron">[كومبيووتر]</span> هو جهاز إلكتروني <span class="term-ar">إلكتروني</span> <span class="term-en">(Electronic Device)</span> قابل للبرمجة <span class="term-en">(Programmable)</span> يقوم بمعالجة البيانات <span class="term-en">(Processing Data)</span> وتحويلها إلى معلومات مفيدة <span class="term-en">(Useful Information)</span> بناءً على تعليمات محددة <span class="term-en">(Specific Instructions)</span>.</p>
+
+                <div class="image-placeholder">
+                    رسم توضيحي لدورة المعالجة IPO
+                    <div class="image-caption">[صورة: دورة الإدخال والمعالجة والإخراج مع أيقونات]</div>
+                </div>
+
+                <div class="term-box">
+                    <strong>دورة المعالجة (IPO Cycle):</strong><br>
+                    <span class="term-ar">إدخال</span> <span class="term-en">(Input)</span> → <span class="term-ar">معالجة</span> <span class="term-en">(Process)</span> → <span class="term-ar">إخراج</span> <span class="term-en">(Output)</span>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>المصطلح العربي</th>
+                        <th>المصطلح الإنجليزي</th>
+                        <th>الشرح</th>
+                    </tr>
+                    <tr>
+                        <td>إدخال</td>
+                        <td>Input</td>
+                        <td>البيانات التي يدخلها المستخدم للكمبيوتر</td>
+                    </tr>
+                    <tr>
+                        <td>معالجة</td>
+                        <td>Process</td>
+                        <td>العمليات التي يقوم بها المعالج على البيانات</td>
+                    </tr>
+                    <tr>
+                        <td>إخراج</td>
+                        <td>Output</td>
+                        <td>النتيجة التي يظهرها الكمبيوتر للمستخدم</td>
+                    </tr>
+                </table>
+
+                <h3>خصائص الكمبيوتر</h3>
+                <ol>
+                    <li><span class="term-ar">السرعة</span> <span class="term-en">(Speed)</span>: ينفذ المليارات من العمليات في الثانية.</li>
+                    <li><span class="term-ar">الدقة</span> <span class="term-en">(Accuracy)</span>: نتائج دقيقة إذا كانت المدخلات صحيحة (GIGO — Garbage In Garbage Out).</li>
+                    <li><span class="term-ar">التخزين</span> <span class="term-en">(Storage)</span>: يخزن كميات هائلة من البيانات.</li>
+                    <li><span class="term-ar">الأتمتة</span> <span class="term-en">(Automation)</span>: يعمل تلقائياً حسب التعليمات.</li>
+                    <li><span class="term-ar">التنوع</span> <span class="term-en">(Versatility)</span>: يستخدم في جميع المجالات.</li>
+                </ol>
+
+                <div class="exercise">
+                    <h4>تمرين 1.1</h4>
+                    <p>اذكر خمسة أمثلة على المكونات الصلبة وخمسة أمثلة على المكونات البرمجية.</p>
+                    <button class="toggle-answer" onclick="toggleAnswer('ans11')">إظهار الإجابة</button>
+                    <div class="answer" id="ans11">
+                        <p><strong>المكونات الصلبة:</strong> لوحة المفاتيح، الشاشة، المعالج، الذاكرة، القرص الصلب.</p>
+                        <p><strong>المكونات البرمجية:</strong> نظام التشغيل، متصفح الإنترنت، معالج النصوص، برنامج مكافحة الفيروسات، مشغل الوسائط.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 2: المكونات الصلبة والبرمجية</h2>
+                <div class="chapter-desc">Hardware & Software — الفرق بين الهاردوير والسوفتوير</div>
+            </div>
+            <div class="chapter-content">
+                <h3>المكونات الصلبة (Hardware)</h3>
+                <p>هي الأجزاء المادية <span class="term-en">(Physical Parts)</span> التي يمكنك لمسها من الكمبيوتر.</p>
+                <p><strong>أمثلة:</strong> لوحة الأم <span class="term-en">(Motherboard)</span>، المعالج <span class="term-en">(CPU)</span>، الذاكرة العشوائية <span class="term-en">(RAM)</span>، القرص الصلب <span class="term-en">(HDD/SSD)</span>، بطاقة الرسومات <span class="term-en">(GPU)</span>، لوحة المفاتيح <span class="term-en">(Keyboard)</span>، الفأرة <span class="term-en">(Mouse)</span>، الشاشة <span class="term-en">(Monitor)</span>، الطابعة <span class="term-en">(Printer)</span>.</p>
+
+                <div class="image-placeholder">
+                    تقسيم بصري بين Hardware وSoftware
+                    <div class="image-caption">[صورة: أيقونات للمكونات الصلبة والبرمجية مع تقسيم واضح]</div>
+                </div>
+
+                <h3>المكونات البرمجية (Software)</h3>
+                <p>هي التعليمات والبرامج <span class="term-en">(Instructions & Programs)</span> التي تخبر المكونات الصلبة بما يجب فعله.</p>
+                <ul>
+                    <li>نظام التشغيل <span class="term-en">(System Software)</span>: يتحكم في مكونات الكمبيوتر (مثل Windows, Linux).</li>
+                    <li>التطبيقات <span class="term-en">(Application Software)</span>: برامج للمستخدم النهائي (مثل متصفح الإنترنت, معالج النصوص).</li>
+                    <li>برمجيات الأدوات <span class="term-en">(Utility Software)</span>: برامج صيانة وإدارة (مثل برامج مكافحة الفيروسات).</li>
+                </ul>
+
+                <div class="exercise">
+                    <h4>تمرين 2.1</h4>
+                    <p>ما الفرق بين RAM وROM؟</p>
+                    <button class="toggle-answer" onclick="toggleAnswer('ans21')">إظهار الإجابة</button>
+                    <div class="answer" id="ans21">
+                        <p>RAM ذاكرة متطايرة <span class="term-en">(Volatile)</span> وسريعة وتستخدم للتشغيل المؤقت؛ ROM ذاكرة غير متطايرة <span class="term-en">(Non-Volatile)</span> وتستخدم لتعليمات النظام الأساسية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 3: المعالج المركزي (CPU)</h2>
+                <div class="chapter-desc">Central Processing Unit — عقل الكمبيوتر ومكوناته</div>
+            </div>
+            <div class="chapter-content">
+                <p>وحدة المعالجة المركزية <span class="term-en">(CPU)</span> هي "دماغ الكمبيوتر" <span class="term-en">(Brain of the Computer)</span> المسؤولة عن تنفيذ التعليمات <span class="term-en">(Executing Instructions)</span> ومعالجة البيانات <span class="term-en">(Processing Data)</span>.</p>
+
+                <div class="image-placeholder">
+                    هيكل المعالج الداخلي
+                    <div class="image-caption">[صورة: رسم توضيحي لوحدة التحكم، وحدة المنطق والحساب، والذاكرة المؤقتة]</div>
+                </div>
+
+                <h3>مكونات المعالج</h3>
+                <ol>
+                    <li>وحدة التحكم <span class="term-en">(Control Unit)</span>: توجه تدفق البيانات داخل الكمبيوتر.</li>
+                    <li>وحدة المنطق والحساب <span class="term-en">(ALU — Arithmetic Logic Unit)</span>: تقوم بعمليات الحساب والمقارنات المنطقية.</li>
+                    <li>الذاكرة المؤقتة <span class="term-en">(Registers)</span>: تخزين مؤقت للبيانات أثناء المعالجة.</li>
+                </ol>
+
+                <div class="term-box">
+                    <strong>دورة المعالجة في المعالج:</strong><br>
+                    جلب <span class="term-en">(Fetch)</span> → فك تشفير <span class="term-en">(Decode)</span> → تنفيذ <span class="term-en">(Execute)</span> → تخزين <span class="term-en">(Store)</span>
+                </div>
+
+                <h3>مقاييس الأداء</h3>
+                <ul>
+                    <li>سرعة الساعة <span class="term-en">(Clock Speed)</span>: تقاس بالجيجاهرتز <span class="term-en">(GHz)</span>.</li>
+                    <li>عدد النوى <span class="term-en">(Cores)</span>: عدد المعالجات داخل الشريحة الواحدة.</li>
+                    <li>ذاكرة التخزين المؤقت <span class="term-en">(Cache)</span>: L1, L2, L3.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 4: الذاكرة (RAM وROM)</h2>
+                <div class="chapter-desc">Memory — الفرق بين الذاكرة العشوائية والذاكرة للقراءة فقط</div>
+            </div>
+            <div class="chapter-content">
+                <h3>الذاكرة العشوائية (RAM — Random Access Memory)</h3>
+                <ul>
+                    <li>ذاكرة مؤقتة <span class="term-en">(Temporary Memory)</span> تزول عند فصل التيار الكهربائي.</li>
+                    <li>تستخدم لتخزين البيانات والبرامج قيد التشغيل.</li>
+                    <li>كلما زادت RAM، زادت سرعة الكمبيوتر في تشغيل برامج متعددة.</li>
+                </ul>
+
+                <h3>الذاكرة للقراءة فقط (ROM — Read Only Memory)</h3>
+                <ul>
+                    <li>ذاكرة دائمة <span class="term-en">(Permanent Memory)</span> لا تزول عند فصل التيار.</li>
+                    <li>تحتوي على تعليمات بدء التشغيل <span class="term-en">(BIOS/UEFI)</span>.</li>
+                    <li>لا يمكن للمستخدم تعديل محتواها بسهولة.</li>
+                </ul>
+
+                <div class="image-placeholder">
+                    شرائح ذاكرة RAM وROM
+                    <div class="image_caption">[صورة: شرائح ذاكرة مع تسمية كل نوع]</div>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>الميزة</th>
+                        <th>RAM</th>
+                        <th>ROM</th>
+                    </tr>
+                    <tr>
+                        <td>نوع الذاكرة</td>
+                        <td>متطايرة <span class="term-en">(Volatile)</span></td>
+                        <td>غير متطايرة <span class="term-en">(Non-Volatile)</span></td>
+                    </tr>
+                    <tr>
+                        <td>الغرض</td>
+                        <td>تشغيل البرامج الحالية</td>
+                        <td>تخزين تعليمات النظام الأساسية</td>
+                    </tr>
+                    <tr>
+                        <td>السرعة</td>
+                        <td>سريعة جداً</td>
+                        <td>أبطأ من RAM</td>
+                    </tr>
+                    <tr>
+                        <td>القابلية للكتابة</td>
+                        <td>قراءة وكتابة</td>
+                        <td>قراءة فقط (معظمها)</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 5: وحدات التخزين (HDD وSSD)</h2>
+                <div class="chapter-desc">Storage — الفرق بين القرص الصلب الميكانيكي وقرص الحالة الصلبة</div>
+            </div>
+            <div class="chapter-content">
+                <h3>القرص الصلب الميكانيكي (HDD — Hard Disk Drive)</h3>
+                <ul>
+                    <li>يستخدم أقراصاً مغناطيسية دوارة <span class="term-en">(Magnetic Spinning Disks)</span>.</li>
+                    <li>سعة تخزين كبيرة بتكلفة منخفضة.</li>
+                    <li>أبطأ من SSD.</li>
+                    <li>عرضة للتلف بسبب الأجزاء المتحركة.</li>
+                </ul>
+
+                <h3>قرص الحالة الصلبة (SSD — Solid State Drive)</h3>
+                <ul>
+                    <li>يستخدم ذاكرة فلاش <span class="term-en">(Flash Memory)</span>.</li>
+                    <li>أسرع بكثير من HDD.</li>
+                    <li>أكثر متانة (لا يحتوي أجزاء متحركة).</li>
+                    <li>تكلفة أعلى لكل غيغابايت.</li>
+                </ul>
+
+                <div class="image-placeholder">
+                    مقارنة بين HDD وSSD
+                    <div class="image_caption">[صورة: قرص صلب ميكانيكي وقرص SSD مع قطع مقطوعة لإظهار الداخل]</div>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>المعيار</th>
+                        <th>HDD</th>
+                        <th>SSD</th>
+                    </tr>
+                    <tr>
+                        <td>سرعة القراءة/الكتابة</td>
+                        <td>80-160 ميجابايت/ثانية</td>
+                        <td>200-5500 ميجابايت/ثانية</td>
+                    </tr>
+                    <tr>
+                        <td>وقت التشغيل</td>
+                        <td>أبطأ</td>
+                        <td>أسرع بكثير</td>
+                    </tr>
+                    <tr>
+                        <td>الضوضاء</td>
+                        <td>يصدر ضوضاء</td>
+                        <td>صامت</td>
+                    </tr>
+                    <tr>
+                        <td>المتانة</td>
+                        <td>أقل</td>
+                        <td>أعلى</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 6: لوحة الأم (Motherboard)</h2>
+                <div class="chapter-desc">Motherboard — اللوحة الرئيسية التي تربط جميع مكونات الكمبيوتر</div>
+            </div>
+            <div class="chapter-content">
+                <p>هي اللوحة الرئيسية <span class="term-en">(Main Board)</span> التي تربط جميع مكونات الكمبيوتر معًا.</p>
+
+                <div class="image-placeholder">
+                    لوحة أم مع تسمية المكونات
+                    <div class="image_caption">[صورة: لوحة أم مع خطوط تشير إلى منفذ المعالج، فتحات الذاكرة، شرائح مجموعة الشرائح، منافذ التوسعة، منافذ التخزين، منافذ الإدخال والإخراج، بطارية CMOS]</div>
+                </div>
+
+                <h3>مكونات لوحة الأم</h3>
+                <ul>
+                    <li>منفذ المعالج <span class="term-en">(CPU Socket)</span></li>
+                    <li>فتحات الذاكرة <span class="term-en">(RAM Slots)</span></li>
+                    <li>شرائح مجموعة الشرائح <span class="term-en">(Chipset)</span></li>
+                    <li>منافذ التوسعة <span class="term-en">(PCIe Slots)</span></li>
+                    <li>منافذ التخزين <span class="term-en">(SATA, M.2)</span></li>
+                    <li>منافذ الإدخال والإخراج <span class="term-en">(USB, Audio, Ethernet)</span></li>
+                    <li>بطارية CMOS</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 7: بطاقة الرسومات (GPU)</h2>
+                <div class="chapter-desc">Graphics Processing Unit — responsible for displaying images and video</div>
+            </div>
+            <div class="chapter-content">
+                <p>وحدة معالجة الرسومات مسؤولة عن عرض الصور والفيديو والرسومات ثلاثية الأبعاد على الشاشة.</p>
+
+                <div class="image-placeholder">
+                    بطاقة رسومات منفصلة
+                    <div class="image_caption">[صورة: بطاقة رسومات مع مراوح التبريد]</div>
+                </div>
+
+                <h3>أنواع بطاقة الرسومات</h3>
+                <ol>
+                    <li>مدمجة <span class="term-en">(Integrated)</span>: جزء من المعالج، مناسبة للاستخدام اليومي.</li>
+                    <li>منفصلة <span class="term-en">(Dedicated)</span>: بطاقة مستقلة، مناسبة للألعاب والتصميم الهندسي.</li>
+                </ol>
+
+                <h3>استخدامات بطاقة الرسومات</h3>
+                <ul>
+                    <li>الألعاب الإلكترونية <span class="term-en">(Gaming)</span></li>
+                    <li>تحرير الفيديو <span class="term-en">(Video Editing)</span></li>
+                    <li>التصميم الجرافيكي <span class="term-en">(Graphic Design)</span></li>
+                    <li>التعدين والعملات الرقمية <span class="term-en">(Cryptocurrency Mining)</span></li>
+                    <li>الذكاء الاصطناعي والتعلم الآلي <span class="term-en">(AI & Machine Learning)</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 8: أجهزة الإدخال والإخراج</h2>
+                <div class="chapter-desc">Input & Output Devices — أجهزة إدخال وإخراج البيانات</div>
+            </div>
+            <div class="chapter-content">
+                <h3>أجهزة الإدخال (Input Devices)</h3>
+                <p>أجهزة تُستخدم لإدخال البيانات إلى الكمبيوتر:</p>
+                <ul>
+                    <li>لوحة المفاتيح <span class="term-en">(Keyboard)</span></li>
+                    <li>الفأرة <span class="term-en">(Mouse)</span></li>
+                    <li>الماسح الضوئي <span class="term-en">(Scanner)</span></li>
+                    <li>الميكروفون <span class="term-en">(Microphone)</span></li>
+                    <li>الكاميرا الويب <span class="term-en">(Webcam)</span></li>
+                    <li>شاشة اللمس <span class="term-en">(Touchscreen)</span></li>
+                </ul>
+
+                <h3>أجهزة الإخراج (Output Devices)</h3>
+                <p>أجهزة تُستخدم لعرض نتائج المعالجة:</p>
+                <ul>
+                    <li>الشاشة <span class="term-en">(Monitor/Display)</span></li>
+                    <li>الطابعة <span class="term-en">(Printer)</span></li>
+                    <li>السماعات <span class="term-en">(Speakers)</span></li>
+                    <li>جهاز العرض <span class="term-en">(Projector)</span></li>
+                </ul>
+
+                <h3>أجهزة الإدخال والإخراج معاً</h3>
+                <ul>
+                    <li>شاشة اللمس <span class="term-en">(Touchscreen)</span></li>
+                    <li>أقراص التخزين الخارجية <span class="term-en">(External HDD/SSD)</span></li>
+                </ul>
+
+                <div class="image-placeholder">
+                    أمثلة على أجهزة الإدخال والإخراج
+                    <div class="image_caption">[صورة: لوحة مفاتيح، فأرة، شاشة، طابعة، ماسح ضوئي مع تسمية كل جهاز]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 9: أنظمة التشغيل</h2>
+                <div class="chapter-desc">Operating Systems — البرنامج الذي يدير مكونات الكمبيوتر</div>
+            </div>
+            <div class="chapter-content">
+                <p>البرنامج الذي يدير مكونات الكمبيوتر ويوفر واجهة للمستخدم للتفاعل مع الجهاز.</p>
+
+                <h3>وظائف نظام التشغيل</h3>
+                <ul>
+                    <li>إدارة الذاكرة <span class="term-en">(Memory Management)</span></li>
+                    <li>إدارة المعالج <span class="term-en">(CPU Scheduling)</span></li>
+                    <li>إدارة الملفات والمجلدات <span class="term-en">(File & Folder Management)</span></li>
+                    <li>إدارة الأجهزة الطرفية <span class="term-en">(Device Management)</span></li>
+                    <li>توفير واجهة المستخدم <span class="term-en">(User Interface)</span></li>
+                    <li>الأمان والتحكم في الوصول <span class="term-en">(Security & Access Control)</span></li>
+                </ul>
+
+                <h3>أمثلة على أنظمة التشغيل</h3>
+                <ul>
+                    <li>Windows: الأكثر استخداماً في الحواسيب الشخصية.</li>
+                    <li>Linux: مفتوح المصدر، شائع في الخوادم والتطوير.</li>
+                    <li>macOS: لأجهزة أبل.</li>
+                    <li>Android/iOS: للأجهزة المحمولة.</li>
+                </ul>
+
+                <div class="image-placeholder">
+                    مقارنة بين واجهات Windows وLinux
+                    <div class="image_caption">[صورة: لقطات شاشة لواجهتي Windows وLinux مع مقارنة]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 10: Windows وLinux</h2>
+                <div class="chapter-desc">Windows vs Linux — مقارنة بين النظامين الأشهر</div>
+            </div>
+            <div class="chapter-content">
+                <h3>نظام Windows</h3>
+                <ul>
+                    <li>تطوير شركة مايكروسوفت <span class="term-en">(Microsoft)</span>.</li>
+                    <li>واجهة رسومية سهلة الاستخدام.</li>
+                    <li>دعم واسع للبرامج والألعاب.</li>
+                    <li>إصدارات: Windows 10, Windows 11.</li>
+                </ul>
+
+                <h3>نظام Linux</h3>
+                <ul>
+                    <li>نظام مفتوح المصدر <span class="term-en">(Open Source)</span>.</li>
+                    <li>توزيعات متعددة (Ubuntu, Fedora, Debian, Kali).</li>
+                    <li>شائع في الخوادم والمبرمجين.</li>
+                    <li>آمن ومستقر.</li>
+                </ul>
+
+                <table>
+                    <tr>
+                        <th>الميزة</th>
+                        <th>Windows</th>
+                        <th>Linux</th>
+                    </tr>
+                    <tr>
+                        <td>التكلفة</td>
+                        <td>مدفوع <span class="term-en">(Paid)</span></td>
+                        <td>مجاني <span class="term-en">(Free)</span></td>
+                    </tr>
+                    <tr>
+                        <td>المصدر</td>
+                        <td>مغلق <span class="term-en">(Closed Source)</span></td>
+                        <td>مفتوح <span class="term-en">(Open Source)</span></td>
+                    </tr>
+                    <tr>
+                        <td>سهولة الاستخدام</td>
+                        <td>عالية للمبتدئين</td>
+                        <td>متوسطة إلى عالية</td>
+                    </tr>
+                    <tr>
+                        <td>الأمان</td>
+                        <td>جيد</td>
+                        <td>ممتاز</td>
+                    </tr>
+                    <tr>
+                        <td>التخصيص</td>
+                        <td>محدود</td>
+                        <td>غير محدود</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 11: 32-bit و64-bit</h2>
+                <div class="chapter-desc">32-bit vs 64-bit — معمارية المعالج والذاكرة المدعومة</div>
+            </div>
+            <div class="chapter-content">
+                <h3>معنى البت (bit)</h3>
+                <p>أصغر وحدة بيانات في الكمبيوتر، يمكن أن تكون 0 أو 1.</p>
+
+                <h3>معمارية 32 بت</h3>
+                <ul>
+                    <li>يمكنها معالجة 32 بت من البيانات في كل دورة.</li>
+                    <li>الحد الأقصى لذاكرة RAM القابلة للعنونة: 4 غيغابايت.</li>
+                    <li>شائعة في الأجهزة القديمة.</li>
+                </ul>
+
+                <h3>معمارية 64 بت</h3>
+                <ul>
+                    <li>يمكنها معالجة 64 بت من البيانات في كل دورة.</li>
+                    <li>دعم لذاكرة RAM أكبر من 4 غيغابايت (حتى تيرابايتات).</li>
+                    <li>أداء أفضل في التطبيقات الثقيلة.</li>
+                    <li>المعيار الحالي للأجهزة الحديثة.</li>
+                </ul>
+
+                <h3>كيف تعرف إصدار نظامك؟</h3>
+                <ul>
+                    <li>Windows: إعدادات → حول → نوع النظام.</li>
+                    <li>Linux: اكتب في الطرفية <code>uname -m</code>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 12: إدارة الملفات والمجلدات</h2>
+                <div class="chapter-desc">File & Folder Management — تنظيم الملفات والمجلدات في الكمبيوتر</div>
+            </div>
+            <div class="chapter-content">
+                <h3>ما هو الملف؟</h3>
+                <p>وحدة تخزين تحتوي على بيانات أو برامج أو نصوص أو وسائط.</p>
+
+                <h3>ما هو المجلد (Folder)?</h3>
+                <p>حاوية تستخدم لتنظيم الملفات في هيكل هرمي <span class="term-en">(Hierarchical Structure)</span>.</p>
+
+                <h3>عمليات إدارة الملفات</h3>
+                <ul>
+                    <li>إنشاء ملف جديد <span class="term-en">(Create New File)</span></li>
+                    <li>نسخ ولصق <span class="term-en">(Copy & Paste)</span></li>
+                    <li>قص ولصق <span class="term-en">(Cut & Paste)</span></li>
+                    <li>حذف <span class="term-en">(Delete)</span></li>
+                    <li>إعادة تسمية <span class="term-en">(Rename)</span></li>
+                    <li>نقل إلى مجلد آخر <span class="term-en">(Move to Another Folder)</span></li>
+                    <li>ضغط وفك ضغط <span class="term-en">(Compress & Decompress — ZIP, RAR)</span></li>
+                </ul>
+
+                <h3>هيكل المجلدات الشائع في Windows</h3>
+                <pre>
+C:\
+├── Users\
+│   └── [اسم المستخدم]\
+│       ├── Documents\
+│       ├── Downloads\
+│       ├── Pictures\
+│       └── Desktop\
+├── Windows\
+└── Program Files\
+                </pre>
+
+                <div class="image-placeholder">
+                    مستكشف الملفات في Windows
+                    <div class="image_caption">[صورة: نافذة مستكشف الملفات مع هيكل المجلدات]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 13: امتدادات الملفات</h2>
+                <div class="chapter-desc">File Extensions — الجزء الأخير من اسم الملف الذي يحدد نوعه</div>
+            </div>
+            <div class="chapter-content">
+                <p>الجزء الأخير من اسم الملف بعد النقطة، يحدد نوع الملف والبرنامج الذي يفتحه.</p>
+
+                <table class="glossary-table">
+                    <tr>
+                        <th>النوع</th>
+                        <th>الامتداد</th>
+                        <th>الوصف</th>
+                    </tr>
+                    <tr>
+                        <td>نصي</td>
+                        <td>.txt</td>
+                        <td>ملف نصي بسيط</td>
+                    </tr>
+                    <tr>
+                        <td>مستند Word</td>
+                        <td>.docx</td>
+                        <td>مستند مايكروسوفت وورد</td>
+                    </tr>
+                    <tr>
+                        <td>مستند PDF</td>
+                        <td>.pdf</td>
+                        <td>مستند قابل للقراءة على جميع الأجهزة</td>
+                    </tr>
+                    <tr>
+                        <td>صورة</td>
+                        <td>.jpg, .png, .gif</td>
+                        <td>صور ثابتة أو متحركة</td>
+                    </tr>
+                    <tr>
+                        <td>فيديو</td>
+                        <td>.mp4, .avi, .mkv</td>
+                        <td>ملفات فيديو</td>
+                    </tr>
+                    <tr>
+                        <td>صوت</td>
+                        <td>.mp3, .wav</td>
+                        <td>ملفات صوتية</td>
+                    </tr>
+                    <tr>
+                        <td>برنامج تنفيذي</td>
+                        <td>.exe</td>
+                        <td>برنامج ويندوز قابل للتنفيذ</td>
+                    </tr>
+                    <tr>
+                        <td>مضغوط</td>
+                        <td>.zip, .rar</td>
+                        <td>ملفات مضغوطة</td>
+                    </tr>
+                    <tr>
+                        <td>نص برمجي</td>
+                        <td>.py, .js, .html</td>
+                        <td>أكواد برمجية</td>
+                    </tr>
+                </table>
+
+                <h3>إظهار امتدادات الملفات في Windows</h3>
+                <p>مستكشف الملفات → عرض → تحديد "امتدادات أسماء الملفات".</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 14: إدارة العمليات</h2>
+                <div class="chapter-desc">Process Management — إدارة البرامج قيد التشغيل</div>
+            </div>
+            <div class="chapter-content">
+                <h3>ما هي العملية (Process)?</h3>
+                <p>برنامج قيد التنفيذ في الذاكرة.</p>
+
+                <h3>إدارة العمليات في Windows</h3>
+                <ul>
+                    <li>مدير المهام <span class="term-en">(Task Manager)</span>: Ctrl + Shift + Esc.</li>
+                    <li>عرض العمليات الجارية.</li>
+                    <li>إنهاء برنامج متوقف عن الاستجابة.</li>
+                    <li>مراقبة استخدام المعالج والذاكرة والشبكة.</li>
+                </ul>
+
+                <h3>إدارة العمليات في Linux</h3>
+                <ul>
+                    <li>أمر <code>ps</code>: عرض العمليات.</li>
+                    <li>أمر <code>top</code> أو <code>htop</code>: مراقبة مباشرة.</li>
+                    <li>أمر <code>kill</code>: إنهاء عملية برقمها <span class="term-en">(PID)</span>.</li>
+                    <li>أمر <code>killall</code>: إنهاء جميع عمليات باسم معين.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PART 2 -->
+    <section id="part2">
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 15: استخدام لوحة المفاتيح</h2>
+                <div class="chapter-desc">Keyboard Usage — كيفية استخدام لوحة المفاتيح بشكل صحيح</div>
+            </div>
+            <div class="chapter-content">
+                <h3>أجزاء لوحة المفاتيح</h3>
+                <ul>
+                    <li>مفاتيح الأحرف والأرقام <span class="term-en">(QWERTY)</span></li>
+                    <li>مفاتيح الوظائف <span class="term-en">(F1-F12)</span></li>
+                    <li>مفاتيح التحكم <span class="term-en">(Ctrl, Alt, Shift, Windows)</span></li>
+                    <li>لوحة الأرقام <span class="term-en">(Numeric Keypad)</span></li>
+                    <li>مفاتيح الاتجاهات <span class="term-en">(Arrow Keys)</span></li>
+                </ul>
+
+                <h3>وضعية الأصابع الصحيحة (Touch Typing)</h3>
+                <ul>
+                    <li>اليد اليسرى على مفاتيح A, S, D, F.</li>
+                    <li>اليد اليمنى على مفاتيح J, K, L, ;.</li>
+                    <li>الإبهامات على مسافة المسافة <span class="term-en">(Spacebar)</span>.</li>
+                </ul>
+
+                <h3>تدريب على الكتابة</h3>
+                <p>استخدم برامج تعليمية مثل TypingClub أو Keybr. تدرب يومياً لمدة 15-30 دقيقة.</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 16: اختصارات لوحة المفاتيح</h2>
+                <div class="chapter-desc">Keyboard Shortcuts — اختصارات مهمة في Windows والمتصفح</div>
+            </div>
+            <div class="chapter-content">
+                <h3>اختصارات عامة في Windows</h3>
+                <table>
+                    <tr>
+                        <th>الاختصار</th>
+                        <th>الوظيفة</th>
+                    </tr>
+                    <tr>
+                        <td>Ctrl + C</td>
+                        <td>نسخ <span class="term-en">(Copy)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ctrl + V</td>
+                        <td>لصق <span class="term-en">(Paste)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ctrl + X</td>
+                        <td>قص <span class="term-en">(Cut)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ctrl + Z</td>
+                        <td>تراجع <span class="term-en">(Undo)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ctrl + Y</td>
+                        <td>إعادة <span class="term-en">(Redo)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ctrl + A</td>
+                        <td>تحديد الكل <span class="term-en">(Select All)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ctrl + S</td>
+                        <td>حفظ <span class="term-en">(Save)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ctrl + P</td>
+                        <td>طباعة <span class="term-en">(Print)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Alt + Tab</td>
+                        <td>التبديل بين النوافذ <span class="term-en">(Switch Windows)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Windows + D</td>
+                        <td>إظهار سطح المكتب <span class="term-en">(Show Desktop)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Windows + L</td>
+                        <td>قفل الكمبيوتر <span class="term-en">(Lock PC)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ctrl + Shift + Esc</td>
+                        <td>فتح مدير المهام <span class="term-en">(Task Manager)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Windows + E</td>
+                        <td>فتح مستكشف الملفات <span class="term-en">(File Explorer)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Windows + R</td>
+                        <td>تشغيل أمر <span class="term-en">(Run)</span></td>
+                    </tr>
+                </table>
+
+                <h3>اختصارات المتصفح</h3>
+                <ul>
+                    <li>Ctrl + T: علامة تبويب جديدة <span class="term-en">(New Tab)</span></li>
+                    <li>Ctrl + W: إغلاق العلامة الحالية <span class="term-en">(Close Tab)</span></li>
+                    <li>Ctrl + Shift + T: إعادة فتح العلامة المغلقة <span class="term-en">(Reopen Closed Tab)</span></li>
+                    <li>Ctrl + D: إضافة إلى المفضلة <span class="term-en">(Add to Favorites)</span></li>
+                    <li>Ctrl + F: البحث في الصفحة <span class="term-en">(Find in Page)</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 17: التعامل مع سطح المكتب</h2>
+                <div class="chapter-desc">Desktop Management — مكونات سطح المكتب وتخصيصه</div>
+            </div>
+            <div class="chapter-content">
+                <h3>مكونات سطح المكتب</h3>
+                <ul>
+                    <li>أيقونات البرامج والملفات <span class="term-en">(Icons)</span></li>
+                    <li>شريط المهام <span class="term-en">(Taskbar)</span></li>
+                    <li>قائمة ابدأ <span class="term-en">(Start Menu)</span></li>
+                    <li>منطقة الإشعارات <span class="term-en">(System Tray)</span></li>
+                </ul>
+
+                <h3>تخصيص سطح المكتب</h3>
+                <ul>
+                    <li>تغيير خلفية الشاشة <span class="term-en">(Change Wallpaper)</span></li>
+                    <li>إضافة أو إزالة أيقونات <span class="term-en">(Add/Remove Icons)</span></li>
+                    <li>تغيير حجم الأيقونات <span class="term-en">(Change Icon Size)</span></li>
+                    <li>إنشاء اختصارات للبرامج المستخدمة بكثرة <span class="term-en">(Create Shortcuts)</span></li>
+                </ul>
+
+                <h3>تنظيم الملفات على سطح المكتب</h3>
+                <p>تجنب وضع الكثير من الملفات مباشرة على سطح المكتب (يؤثر على الأداء). استخدم مجلدات لتنظيم الملفات حسب النوع أو المشروع.</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 18: تثبيت البرامج وحذفها</h2>
+                <div class="chapter-desc">Install & Uninstall Programs — كيفية تثبيت وحذف البرامج في Windows وLinux</div>
+            </div>
+            <div class="chapter-content">
+                <h3>تثبيت البرامج في Windows</h3>
+                <ol>
+                    <li>تحميل ملف التثبيت (.exe أو .msi) من مصدر موثوق.</li>
+                    <li>تشغيل الملف كمسؤول <span class="term-en">(Run as Administrator)</span>.</li>
+                    <li>اتبع معالج التثبيت (Next, Next, Install).</li>
+                    <li>إعادة تشغيل الجهاز إذا طُلب.</li>
+                </ol>
+
+                <h3>حذف البرامج في Windows</h3>
+                <p>لوحة التحكم → البرامج والميزات → اختيار البرنامج → إلغاء التثبيت.<br>
+                أو: الإعدادات → التطبيقات → التطبيقات المثبتة → إلغاء التثبيت.</p>
+
+                <h3>تثبيت البرامج في Linux (مثال Ubuntu)</h3>
+                <pre>
+sudo apt update
+sudo apt install اسم_البرنامج
+                </pre>
+
+                <h3>حذف البرامج في Linux</h3>
+                <pre>
+sudo apt remove اسم_البرنامج
+sudo apt purge اسم_البرنامج
+                </pre>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 19: إدارة البرامج</h2>
+                <div class="chapter-desc">Program Management — تحديث البرامج وإدارة برامج البدء</div>
+            </div>
+            <div class="chapter-content">
+                <h3>تحديث البرامج</h3>
+                <ul>
+                    <li>تفعيل التحديثات التلقائية.</li>
+                    <li>فحص التحديثات يدوياً بشكل دوري.</li>
+                    <li>تحديث نظام التشغيل والبرامج الأمنية أولاً بأول.</li>
+                </ul>
+
+                <h3>برامج البدء (Startup Programs)</h3>
+                <p>البرامج التي تعمل تلقائياً عند تشغيل الكمبيوتر. يمكن إدارتها من مدير المهام → علامة التبويب "بدء التشغيل". تعطيل البرامج غير الضرورية لتحسين وقت التشغيل.</p>
+
+                <h3>إزالة البرامج الضارة</h3>
+                <ul>
+                    <li>استخدام برنامج مكافحة فيروسات موثوق.</li>
+                    <li>إجراء فحص كامل للنظام بشكل دوري.</li>
+                    <li>عدم تحميل البرامج من مواقع غير موثوقة.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 20: موجه الأوامر (CMD)</h2>
+                <div class="chapter-desc">Command Prompt — واجهة سطر الأوامر في Windows</div>
+            </div>
+            <div class="chapter-content">
+                <h3>ما هو CMD?</h3>
+                <p>واجهة سطر الأوامر في نظام Windows لتنفيذ الأوامر النصية.</p>
+
+                <h3>فتح CMD</h3>
+                <p>اضغط Windows + R، اكتب <code>cmd</code> واضغط Enter.<br>
+                أو ابحث عن "Command Prompt" في قائمة ابدأ.</p>
+
+                <h3>أوامر CMD الأساسية</h3>
+                <table>
+                    <tr>
+                        <th>الأمر</th>
+                        <th>الوصف</th>
+                        <th>مثال</th>
+                    </tr>
+                    <tr>
+                        <td><code>dir</code></td>
+                        <td>عرض محتويات المجلد الحالي</td>
+                        <td><code>dir</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>cd</code></td>
+                        <td>تغيير المجلد</td>
+                        <td><code>cd Documents</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>cd ..</code></td>
+                        <td>العودة للمجلد الأعلى</td>
+                        <td><code>cd ..</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>mkdir</code></td>
+                        <td>إنشاء مجلد جديد</td>
+                        <td><code>mkdir مشاريعي</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>del</code></td>
+                        <td>حذف ملف</td>
+                        <td><code>del ملف.txt</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>copy</code></td>
+                        <td>نسخ ملف</td>
+                        <td><code>copy src.txt dest.txt</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>move</code></td>
+                        <td>نقل ملف</td>
+                        <td><code>move ملف.txt C:\备份\</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>cls</code></td>
+                        <td>مسح الشاشة</td>
+                        <td><code>cls</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>ipconfig</code></td>
+                        <td>عرض إعدادات الشبكة</td>
+                        <td><code>ipconfig</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>ping</code></td>
+                        <td>اختبار الاتصال بخادم</td>
+                        <td><code>ping google.com</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>shutdown</code></td>
+                        <td>إيقاف تشغيل الكمبيوتر</td>
+                        <td><code>shutdown /s /t 60</code></td>
+                    </tr>
+                </table>
+
+                <h3>مثال عملي</h3>
+                <pre>
+C:\Users\المستخدم> mkdir دراسة
+C:\Users\المستخدم> cd دراسة
+C:\Users\المستخدم\دراسة> dir
+                </pre>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 21: التعامل مع الملفات النصية</h2>
+                <div class="chapter-desc">Text Files — إنشاء وتحرير الملفات النصية</div>
+            </div>
+            <div class="chapter-content">
+                <h3>إنشاء ملف نصي</h3>
+                <p>انقر بزر الماوس الأيمن → جديد → مستند نصي.<br>
+                أو استخدم برنامج Notepad.</p>
+
+                <h3>تحرير الملفات النصية</h3>
+                <ul>
+                    <li><strong>Notepad:</strong> محرر بسيط مرفق مع Windows.</li>
+                    <li><strong>Notepad++:</strong> محرر متقدم مع دعم لغات البرمجة.</li>
+                    <li><strong>VS Code:</strong> محرر احترافي للتطوير.</li>
+                </ul>
+
+                <h3>عمليات على الملفات النصية</h3>
+                <ul>
+                    <li>فتح، تعديل، حفظ، حفظ باسم.</li>
+                    <li>البحث والاستبدال (Ctrl + F, Ctrl + H).</li>
+                    <li>تغيير ترميز الأحرف (UTF-8, ANSI).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 22: محررات النصوص</h2>
+                <div class="chapter-desc">Text Editors — أنواع المحررات وكيفية اختيار المناسب</div>
+            </div>
+            <div class="chapter-content">
+                <h3>أنواع المحررات</h3>
+                <ol>
+                    <li>محرر بسيط: Notepad, TextEdit (للملفات النصية العادية).</li>
+                    <li>محرر أكواد: Notepad++, Sublime Text, VS Code (للمبرمجين).</li>
+                    <li>معالج نصوص: Microsoft Word, Google Docs (للمستندات المنسقة).</li>
+                </ol>
+
+                <h3>اختيار المحرر المناسب</h3>
+                <ul>
+                    <li>للملاحظات السريعة: Notepad.</li>
+                    <li>للبرمجة: VS Code أو Notepad++.</li>
+                    <li>لكتابة تقارير ومنسقات: Microsoft Word.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 23: النسخ الاحتياطي</h2>
+                <div class="chapter-desc">Backup — حماية البيانات من الفقدان</div>
+            </div>
+            <div class="chapter-content">
+                <h3>أهمية النسخ الاحتياطي</h3>
+                <p>حماية البيانات من الفقدان بسبب عطل في القرص الصلب، فيروسات، أو حذف غير مقصود.</p>
+
+                <h3>أنواع النسخ الاحتياطي</h3>
+                <ul>
+                    <li>نسخ كامل <span class="term-en">(Full Backup)</span>: نسخ جميع الملفات.</li>
+                    <li>نسخ تدريجي <span class="term-en">(Incremental Backup)</span>: نسخ الملفات التي تغيرت منذ آخر نسخة.</li>
+                    <li>نسخ différentiel <span class="term-en">(Differential Backup)</span>: نسخ الملفات التي تغيرت منذ آخر نسخة كاملة.</li>
+                </ul>
+
+                <h3>وسائل التخزين للنسخ الاحتياطي</h3>
+                <ul>
+                    <li>أقراص صلبة خارجية <span class="term-en">(External HDD/SSD)</span></li>
+                    <li>ذاكرة USB</li>
+                    <li>التخزين السحابي (Google Drive, OneDrive, Dropbox)</li>
+                    <li>أقراص DVD/CD</li>
+                </ul>
+
+                <h3>قاعدة 3-2-1 للنسخ الاحتياطي</h3>
+                <ul>
+                    <li>3 نسخ من البيانات.</li>
+                    <li>على 2 وسائط مختلفة.</li>
+                    <li>نسخة واحدة خارج الموقع <span class="term-en">(Off-site/سحابي)</span>.</li>
+                </ul>
+
+                <h3>كيفية عمل نسخة احتياطية في Windows</h3>
+                <p>الإعدادات → التحديث والأمان → النسخ الاحتياطي → إضافة محرك أقراص.</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 24: حل المشكلات البسيطة</h2>
+                <div class="chapter-desc">Basic Troubleshooting — خطوات حل المشكلات الشائعة في الكمبيوتر</div>
+            </div>
+            <div class="chapter-content">
+                <h3>خطوات حل المشكلات</h3>
+                <ol>
+                    <li>تحديد المشكلة بوضوح.</li>
+                    <li>جمع المعلومات (رسائل الأخطاء، الأعراض).</li>
+                    <li>وضع فرضيات للأسباب.</li>
+                    <li>اختبار الفرضيات واحدة تلو الأخرى.</li>
+                    <li>تطبيق الحل.</li>
+                    <li>التحقق من حل المشكلة.</li>
+                    <li>توثيق الحل للمستقبل.</li>
+                </ol>
+
+                <h3>مشكلات شائعة وحلولها</h3>
+                <table>
+                    <tr>
+                        <th>المشكلة</th>
+                        <th>السبب المحتمل</th>
+                        <th>الحل</th>
+                    </tr>
+                    <tr>
+                        <td>الكمبيوتر بطيء</td>
+                        <td>برامج كثيرة في البدء، فيروسات، قرص ممتلئ</td>
+                        <td>تعطيل برامج البدء، تشغيل مكافحة الفيروسات، تحرير مساحة</td>
+                    </tr>
+                    <tr>
+                        <td>شاشة زرقاء (BSOD)</td>
+                        <td>مشكلة في تعريفات الأجهزة أو العتاد</td>
+                        <td>إعادة التشغيل، تحديث التعريفات، فحص الذاكرة</td>
+                    </tr>
+                    <tr>
+                        <td>لا يوجد إنترنت</td>
+                        <td>مشكلة في الراوتر أو إعدادات الشبكة</td>
+                        <td>إعادة تشغيل الراوتر، فحص كابل الشبكة، إعادة تعيين الشبكة</td>
+                    </tr>
+                    <tr>
+                        <td>برنامج لا يستجيب</td>
+                        <td>استهلاك عالي للمعالج أو الذاكرة</td>
+                        <td>إنهاء العملية من مدير المهام، إعادة تشغيل البرنامج</td>
+                    </tr>
+                    <tr>
+                        <td>صوت عالي من المروحة</td>
+                        <td>تراكم الغبار أو ارتفاع درجة الحرارة</td>
+                        <td>تنظيف المروحة، التأكد من تهوية جيدة</td>
+                    </tr>
+                </table>
+
+                <h3>متى تطلب مساعدة متخصصة؟</h3>
+                <ul>
+                    <li>رائحة احتراق أو دخان من الجهاز.</li>
+                    <li>أصوات غريبة من القرص الصلب (طقطقة).</li>
+                    <li>عدم تشغيل الجهاز نهائياً.</li>
+                    <li>تسرب سوائل داخل الجهاز.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PART 3 -->
+    <section id="part3">
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 25: ما هو التفكير المنطقي؟</h2>
+                <div class="chapter-desc">Logical Thinking — القدرة على تحليل المعلومات واستنتاج النتائج</div>
+            </div>
+            <div class="chapter-content">
+                <h3>تعريف التفكير المنطقي</h3>
+                <p>القدرة على تحليل المعلومات، استنتاج النتائج، واتخاذ القرارات بناءً على أدلة وبراهين بدلاً من العواطف أو التخمين.</p>
+
+                <h3>عناصر التفكير المنطقي</h3>
+                <ul>
+                    <li>المقدمة <span class="term-en">(Premise)</span>: حقيقة أو افتراض يُبنى عليه الاستنتاج.</li>
+                    <li>الاستنتاج <span class="term-en">(Conclusion)</span>: النتيجة المستخلصة من المقدمات.</li>
+                    <li>الحجة <span class="term-en">(Argument)</span>: مجموعة من المقدمات تؤدي إلى استنتاج.</li>
+                </ul>
+
+                <h3>أنواع الاستدلال</h3>
+                <ol>
+                    <li>الاستدلال الاستنباطي <span class="term-en">(Deductive)</span>: من العام إلى الخاص.<br>
+                        مثال: جميع البشر فانون → سقراط إنسان → سقراط فاني.</li>
+                    <li>الاستدلال الاستقرائي <span class="term-en">(Inductive)</span>: من الخاص إلى العام.<br>
+                        مثال: كل البجع الذي رأيته أبيض → جميع البجع أبيض (احتمال).</li>
+                    <li>الاستدلال الاستنتاجي <span class="term-en">(Abductive)</span>: أفضل تفسير.<br>
+                        مثال: العشب مبلل → ربما مطر الليلة الماضية.</li>
+                </ol>
+
+                <div class="image-placeholder">
+                    أنواع الاستدلال المنطقي
+                    <div class="image_caption">[صورة: مخطط يوضح أنواع الاستدلال مع أمثلة لكل نوع]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 26: تحليل المشكلات</h2>
+                <div class="chapter-desc">Problem Analysis — خطوات تحليل المشكلة وأدوات التحليل</div>
+            </div>
+            <div class="chapter-content">
+                <h3>خطوات تحليل المشكلة</h3>
+                <ol>
+                    <li>تحديد المشكلة: ما الذي يحدث بالضبط؟</li>
+                    <li>جمع المعلومات: ما هي الحقائق المتاحة؟</li>
+                    <li>تحديد الأسباب الجذرية: لماذا تحدث المشكلة؟</li>
+                    <li>تحديد التأثير: ما هي عواقب المشكلة؟</li>
+                    <li>تحديد الأهداف: ما هو النتيجة المرجوة؟</li>
+                </ol>
+
+                <h3>أدوات تحليل المشكلات</h3>
+                <ul>
+                    <li>طريقة 5 لماذا <span class="term-en">(5 Whys)</span>: طرح سؤال "لماذا" خمس مرات للوصول للجذر.</li>
+                    <li>مخطط عظم السمكة <span class="term-en">(Fishbone Diagram)</span>: تصنيف الأسباب.</li>
+                    <li>تحليل SWOT: نقاط القوة، الضعف، الفرص، التهديدات.</li>
+                </ul>
+
+                <h3>مثال عملي</h3>
+                <p><strong>المشكلة:</strong> الكمبيوتر بطيء جداً<br>
+                <strong>لماذا 1:</strong> لأن المعالج يعمل بنسبة 100%<br>
+                <strong>لماذا 2:</strong> لأن هناك برامج كثيرة تعمل في الخلفية<br>
+                <strong>لماذا 3:</strong> لأن برامج البدء مفعلة جميعاً<br>
+                <strong>لماذا 4:</strong> لأن المستخدم لم يقم بإدارة برامج البدء<br>
+                <strong>الحل:</strong> تعطيل البرامج غير الضرورية من مدير المهام</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 27: تقسيم المشكلة لأجزاء</h2>
+                <div class="chapter-desc">Decomposition — تقسيم المشكلة الكبيرة إلى أجزاء أصغر</div>
+            </div>
+            <div class="chapter-content">
+                <h3>مفهوم التقسيم</h3>
+                <p>تقسيم مشكلة كبيرة ومعقدة إلى مشكلات أصغر وأسهل في الحل.</p>
+
+                <h3>فوائد التقسيم</h3>
+                <ul>
+                    <li>يسهل الفهم والتحليل.</li>
+                    <li>يسمح بالعمل على أجزاء متوازية.</li>
+                    <li>يسهل اختبار كل جزء على حدة.</li>
+                    <li>يقلل من الشعور بالإرهاق.</li>
+                </ul>
+
+                <h3>مثال على التقسيم</h3>
+                <p><strong>المشكلة:</strong> تصميم موقع إلكتروني<br>
+                <strong>الأجزاء:</strong><br>
+                1. تخطيط هيكل الموقع <span class="term-en">(Sitemap)</span><br>
+                2. تصميم واجهة المستخدم <span class="term-en">(UI Design)</span><br>
+                3. تطوير الواجهة الأمامية <span class="term-en">(Frontend)</span><br>
+                4. تطوير الواجهة الخلفية <span class="term-en">(Backend)</span><br>
+                5. ربط قاعدة البيانات<br>
+                6. اختبار الموقع<br>
+                7. نشر الموقع</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 28: ترتيب الخطوات</h2>
+                <div class="chapter-desc">Sequencing — أهمية ترتيب المهام والتبعيات بينها</div>
+            </div>
+            <div class="chapter-content">
+                <h3>أهمية الترتيب</h3>
+                <p>بعض المهام تعتمد على إتمام مهام أخرى قبلها. الترتيب الخاطئ قد يؤدي إلى فشل العملية بأكملها.</p>
+
+                <h3>مثال على الترتيب</h3>
+                <p><strong>الهدف:</strong> صنع سندويش<br>
+                <strong>الترتيب الصحيح:</strong><br>
+                1. إحضار الخبز<br>
+                2. وضع المكونات (جبن، لحم، خضروات)<br>
+                3. إغلاق السندويش<br>
+                4. تقطيعه وتقديمه</p>
+
+                <h3>التبعيات (Dependencies)</h3>
+                <p>المهمة ب تعتمد على المهمة أ → يجب إنهاء أ قبل ب.</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 29: اتخاذ القرارات</h2>
+                <div class="chapter-desc">Decision Making — عملية اتخاذ القرار وأدوات التقييم</div>
+            </div>
+            <div class="chapter-content">
+                <h3>عملية اتخاذ القرار</h3>
+                <ol>
+                    <li>تحديد القرار المطلوب.</li>
+                    <li>تحديد الخيارات المتاحة.</li>
+                    <li>تقييم كل خيار (إيجابيات وسلبيات).</li>
+                    <li>اختيار أفضل خيار.</li>
+                    <li>تنفيذ القرار.</li>
+                    <li>تقييم النتيجة.</li>
+                </ol>
+
+                <h3>أدوات اتخاذ القرار</h3>
+                <ul>
+                    <li>قائمة الإيجابيات والسلبيات <span class="term-en">(Pros & Cons)</span></li>
+                    <li>مصفوفة القرار <span class="term-en">(Decision Matrix)</span>: تقييم الخيارات حسب معايير متعددة.</li>
+                    <li>شجرة القرار <span class="term-en">(Decision Tree)</span>: تمثيل مرئي للقرارات والنتائج المحتملة.</li>
+                </ul>
+
+                <h3>مثال على مصفوفة القرار</h3>
+                <p><strong>الهدف:</strong> اختيار حاسوب محمول جديد</p>
+                <table>
+                    <tr>
+                        <th>المعيار</th>
+                        <th>اللاب توب أ</th>
+                        <th>اللاب توب ب</th>
+                        <th>اللاب توب ج</th>
+                    </tr>
+                    <tr>
+                        <td>السعر (من 1-5)</td>
+                        <td>4</td>
+                        <td>3</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>الأداء (من 1-5)</td>
+                        <td>3</td>
+                        <td>5</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>عمر البطارية (من 1-5)</td>
+                        <td>5</td>
+                        <td>2</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>الوزن (من 1-5)</td>
+                        <td>4</td>
+                        <td>2</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td><strong>المجموع</strong></td>
+                        <td><strong>16</strong></td>
+                        <td><strong>12</strong></td>
+                        <td><strong>15</strong></td>
+                    </tr>
+                </table>
+                <p><strong>القرار:</strong> اختيار اللاب توب أ (أعلى مجموع).</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 30: اكتشاف الأخطاء</h2>
+                <div class="chapter-desc">Debugging — تحديد وإصلاح الأخطاء في البرامج والأنظمة</div>
+            </div>
+            <div class="chapter-content">
+                <h3>ما هو اكتشاف الأخطاء؟</h3>
+                <p>عملية تحديد وإصلاح الأخطاء في البرامج أو الأنظمة أو العمليات.</p>
+
+                <h3>أنواع الأخطاء</h3>
+                <ul>
+                    <li>أخطاء بناء الجملة <span class="term-en">(Syntax Errors)</span>: أخطاء في كتابة الكود.</li>
+                    <li>أخطاء التنفيذ <span class="term-en">(Runtime Errors)</span>: تحدث أثناء تشغيل البرنامج.</li>
+                    <li>أخطاء المنطق <span class="term-en">(Logic Errors)</span>: البرنامج يعمل لكن يعطي نتيجة خاطئة.</li>
+                </ul>
+
+                <h3>خطوات اكتشاف الأخطاء</h3>
+                <ol>
+                    <li>إعادة إنتاج المشكلة.</li>
+                    <li>تحديد موقع الخطأ.</li>
+                    <li>تحليل السبب.</li>
+                    <li>تطبيق الإصلاح.</li>
+                    <li>اختبار الإصلاح.</li>
+                    <li>التأكد من عدم ظهور مشاكل جديدة.</li>
+                </ol>
+
+                <h3>نصائح لتقليل الأخطاء</h3>
+                <ul>
+                    <li>اكتب كوداً بسيطاً وواضحاً.</li>
+                    <li>أضف تعليقات توضيحية.</li>
+                    <li>اختبر كل جزء على حدة.</li>
+                    <li>استخدم أدوات تحليل الكود.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 31: إيجاد الحلول</h2>
+                <div class="chapter-desc">Problem Solving — عملية إيجاد الحلول الإبداعية للمشكلات</div>
+            </div>
+            <div class="chapter-content">
+                <h3>عملية إيجاد الحلول</h3>
+                <ol>
+                    <li>تعريف المشكلة.</li>
+                    <li>توليد أفكار متعددة (عصف ذهني).</li>
+                    <li>تقييم الأفكار.</li>
+                    <li>اختيار أفضل حل.</li>
+                    <li>تخطيط التنفيذ.</li>
+                    <li>التنفيذ والمتابعة.</li>
+                </ol>
+
+                <h3>تقنيات الإبداع في حل المشكلات</h3>
+                <ul>
+                    <li>العصف الذهني <span class="term-en">(Brainstorming)</span>: كتابة جميع الأفكار دون تقييم.</li>
+                    <li>الخريطة الذهنية <span class="term-en">(Mind Map)</span>: رسم الأفكار متصلة بالمشكلة المركزية.</li>
+                    <li>التفكير العكسي <span class="term-en">(Reverse Thinking)</span>: تخيل الأسوأ ثم العمل على منعه.</li>
+                    <li>تقنية SCAMPER: استبدال، دمج، تعديل، تكبير، تصغير، إعادة ترتيب، عكس.</li>
+                </ul>
+
+                <h3>مثال على العصف الذهني</h3>
+                <p><strong>المشكلة:</strong> كيف نوفر استهلاك الكهرباء في المنزل؟<br>
+                <strong>الأفكار:</strong><br>
+                • استخدام مصابيح LED<br>
+                • فصل الأجهزة عن الكهرباء عند عدم الاستخدام<br>
+                • استخدام أجهزة موفرة للطاقة<br>
+                • عزل النوافذ والأبواب<br>
+                • استخدام الطاقة الشمسية</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 32: التفكير الرياضي</h2>
+                <div class="chapter-desc">Mathematical Thinking — العلاقة بين الرياضيات والمنطق في الحوسبة</div>
+            </div>
+            <div class="chapter-content">
+                <h3>العلاقة بين الرياضيات والمنطق</h3>
+                <p>الرياضيات توفر أدوات دقيقة للتفكير المنطقي وحل المشكلات بشكل منهجي.</p>
+
+                <h3>مفاهيم رياضية مفيدة في الحوسبة</h3>
+                <ul>
+                    <li>المجموعات <span class="term-en">(Sets)</span>: تجميع عناصر لها خصائص مشتركة.</li>
+                    <li>العلاقات والدوال <span class="term-en">(Relations & Functions)</span>: ربط المدخلات بالمخرجات.</li>
+                    <li>المنطق البولي <span class="term-en">(Boolean Logic)</span>: صحيح/خطأ، 1/0، AND/OR/NOT.</li>
+                    <li>الأعداد الثنائية <span class="term-en">(Binary)</span>: أساس عمل الكمبيوتر.</li>
+                    <li>الإحصاء والاحتمالات: تحليل البيانات واتخاذ القرارات.</li>
+                </ul>
+
+                <h3>مثال على المنطق البولي</h3>
+                <pre>
+إذا (مفتاح التشغيل مفتوح) AND (الكمبيوتر موصل بالكهرباء)
+    ثم تشغيل الكمبيوتر
+إلا
+    عدم التشغيل
+                </pre>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 33: الأنماط والتسلسل</h2>
+                <div class="chapter-desc">Patterns & Sequences — التعرف على الأنماط واستخدامها في حل المشكلات</div>
+            </div>
+            <div class="chapter-content">
+                <h3>ما هو النمط؟</h3>
+                <p>تكرار منتظم لعناصر أو سلوكيات يمكن التنبؤ بها.</p>
+
+                <h3>أنواع الأنماط</h3>
+                <ul>
+                    <li>أنماط عددية: 2, 4, 6, 8, 10 (إضافة 2 كل مرة).</li>
+                    <li>أنماط هندسية: مربع، دائرة، مثلث، مربع، دائرة...</li>
+                    <li>أنماط سلوكية: روتين يومي، دورة حياة البرمجيات.</li>
+                </ul>
+
+                <h3>التسلسل (Sequence)</h3>
+                <p>ترتيب العناصر حسب قاعدة محددة.</p>
+                <p><strong>مثال:</strong> تسلسل فيبوناتشي<br>
+                1, 1, 2, 3, 5, 8, 13, 21...<br>
+                (كل رقم هو مجموع الرقمين السابقين)</p>
+
+                <h3>استخدام الأنماط في حل المشكلات</h3>
+                <ul>
+                    <li>التعرف على الأنماط يساعد في التنبؤ بالنتائج المستقبلية.</li>
+                    <li>استخدام الأنماط المتكررة لتبسيط الحلول (مثل دوال التكرار في البرمجة).</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PART 4 -->
+    <section id="part4">
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 34: ما هي الخوارزمية؟</h2>
+                <div class="chapter-desc">Algorithm — مجموعة من الخطوات الواضحة والمنظمة لحل مشكلة</div>
+            </div>
+            <div class="chapter-content">
+                <h3>تعريف الخوارزمية</h3>
+                <p>مجموعة من الخطوات الواضحة والمنظمة لحل مشكلة معينة أو إنجاز مهمة محددة.</p>
+
+                <h3>خصائص الخوارزمية الجيدة</h3>
+                <ul>
+                    <li>واضحة: كل خطوة محددة بدقة.</li>
+                    <li>منتهية: تنتهي بعد عدد محدود من الخطوات.</li>
+                    <li>مدخلات: لها مدخلات صفر أو أكثر.</li>
+                    <li>مخرجات: تنتج مخرجات واحدة أو أكثر.</li>
+                    <li>فعالة: تحقق الهدف بأقل موارد ممكنة.</li>
+                    <li>عامة: تعمل على جميع الحالات الصالحة للمشكلة.</li>
+                </ul>
+
+                <h3>مثال على خوارزمية يومية</h3>
+                <p><strong>خوارزمية صنع كوب شاي:</strong><br>
+                1. غلي الماء<br>
+                2. وضع كيس الشاي في الكوب<br>
+                3. صب الماء الساخن<br>
+                4. الانتظار 3 دقائق<br>
+                5. إزالة كيس الشاي<br>
+                6. إضافة السكر حسب الرغبة<br>
+                7. التقليب والتقديم</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 35: كتابة خطوات حل المشكلة</h2>
+                <div class="chapter-desc">Writing Algorithm Steps — من المشكلة إلى الخوارزمية</div>
+            </div>
+            <div class="chapter-content">
+                <h3>من المشكلة إلى الخوارزمية</h3>
+                <ol>
+                    <li>فهم المشكلة完全.</li>
+                    <li>تحديد المدخلات والمخرجات.</li>
+                    <li>تقسيم المشكلة إلى خطوات.</li>
+                    <li>كتابة الخطوات بلغة بسيطة (اللغة اليومية أو الكود الوهمي).</li>
+                    <li>مراجعة الخطوات والتأكد من صحتها.</li>
+                </ol>
+
+                <h3>مثال: خوارزمية إيجاد أكبر عدد بين ثلاثة أرقام</h3>
+                <p><strong>المدخلات:</strong> ثلاثة أرقام (أ، ب، ج)<br>
+                <strong>المخرج:</strong> أكبر عدد</p>
+                <p><strong>الخطوات:</strong><br>
+                1. افترض أن أ هو الأكبر<br>
+                2. إذا كان ب أكبر من أ، اجعل ب هو الأكبر<br>
+                3. إذا كان ج أكبر من الأكبر الحالي، اجعل ج هو الأكبر<br>
+                4. اطبع الأكبر</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 36: ترتيب العمليات</h2>
+                <div class="chapter-desc">Order of Operations — ترتيب العمليات في الرياضيات والحوسبة</div>
+            </div>
+            <div class="chapter-content">
+                <h3>ترتيب العمليات في الرياضيات والحوسبة</h3>
+                <ol>
+                    <li>الأقواس ().</li>
+                    <li>الأسس والقوى.</li>
+                    <li>الضرب والقسمة (من اليسار إلى اليمين).</li>
+                    <li>الجمع والطرح (من اليسار إلى اليمين).</li>
+                </ol>
+
+                <h3>مثال</h3>
+                <pre>
+الناتج = 10 + 5 * 2
+الضرب أولاً: 5 * 2 = 10
+ثم الجمع: 10 + 10 = 20
+                </pre>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 37: المدخلات والمعالجة والمخرجات</h2>
+                <div class="chapter-desc">IPO Model — نموذج الإدخال والمعالجة والإخراج</div>
+            </div>
+            <div class="chapter-content">
+                <h3>نموذج IPO</h3>
+                <pre>
+[إدخال Input] → [معالجة Process] → [إخراج Output]
+                </pre>
+
+                <h3>مثال: خوارزمية حساب مساحة مستطيل</h3>
+                <ul>
+                    <li><strong>المدخلات:</strong> الطول، العرض</li>
+                    <li><strong>المعالجة:</strong> مساحة = الطول × العرض</li>
+                    <li><strong>المخرج:</strong> قيمة المساحة</li>
+                </ul>
+
+                <h3>مثال: خوارزمية حساب متوسط درجات طالب</h3>
+                <ul>
+                    <li><strong>المدخلات:</strong> درجات ثلاث مواد</li>
+                    <li><strong>المعالجة:</strong> مجموع الدرجات ÷ 3</li>
+                    <li><strong>المخرج:</strong> المعدل التراكمي</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 38: الشروط</h2>
+                <div class="chapter-desc">Conditions — العبارات التي تنتج صحيح أو خاطئ وتحدد مسار البرنامج</div>
+            </div>
+            <div class="chapter-content">
+                <h3>ما هو الشرط؟</h3>
+                <p>عبارة تنتج قيمة صحيحة <span class="term-en">(True)</span> أو خاطئة <span class="term-en">(False)</span>، وتحدد أي مسار يسلكه البرنامج.</p>
+
+                <h3>أنواع الشروط</h3>
+                <ul>
+                    <li>شرط بسيط <span class="term-en">(If)</span>: تنفيذ إجراء إذا كان الشرط صحيحاً.</li>
+                    <li>شرط مزدوج <span class="term-en">(If-Else)</span>: تنفيذ إجراء إذا كان صحيحاً، وإجراء آخر إذا كان خاطئاً.</li>
+                    <li>شرط متعدد <span class="term-en">(If-Else If-Else)</span>: عدة حالات متبادلة.</li>
+                </ul>
+
+                <h3>أمثلة</h3>
+                <h4>مثال 1: التحقق من العمر</h4>
+                <pre>
+إذا كان العمر ≥ 18
+    طباعة "يمكنك التصويت"
+إلا
+    طباعة "لا يمكنك التصويت بعد"
+                </pre>
+
+                <h4>مثال 2: تحديد الدرجة</h4>
+                <pre>
+إذا كان المعدل ≥ 90
+    الدرجة = "ممتاز"
+إلا إذا كان المعدل ≥ 80
+    الدرجة = "جيد جداً"
+إلا إذا كان المعدل ≥ 70
+    الدرجة = "جيد"
+إلا
+    الدرجة = "مقبول"
+                </pre>
+
+                <div class="image-placeholder">
+                    مخطط تدفق للشرط
+                    <div class="image_caption">[صورة: مخطط انسيابي يوضح قرار الشرط مع فرعين نعم/لا]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 39: التكرار</h2>
+                <div class="chapter-desc">Loops — تنفيذ مجموعة من التعليمات عدة مرات</div>
+            </div>
+            <div class="chapter-content">
+                <h3>ما هو التكرار؟</h3>
+                <p>تنفيذ مجموعة من التعليمات عدة مرات حتى تتحقق شرط معين.</p>
+
+                <h3>أنواع التكرار</h3>
+                <ul>
+                    <li>تكرار بعدد محدد <span class="term-en">(For)</span>: تكرار عدد معين من المرات.</li>
+                    <li>تكرار حتى تحقق شرط <span class="term-en">(While)</span>: تكرار طالما أن الشرط صحيح.</li>
+                    <li>تكرار على الأقل مرة واحدة <span class="term-en">(Do-While)</span>: تنفيذ مرة واحدة أولاً ثم التحقق من الشرط.</li>
+                </ul>
+
+                <h3>أمثلة</h3>
+                <h4>مثال 1: طباعة الأرقام من 1 إلى 5</h4>
+                <pre>
+لـ i من 1 إلى 5
+    طباعة i
+نهاية التكرار
+                </pre>
+
+                <h4>مثال 2: جمع الأرقام حتى يدخل المستخدم صفر</h4>
+                <pre>
+المجموع = 0
+عدد = إدخال من المستخدم
+بينما عدد ≠ 0
+    المجموع = المجموع + عدد
+    عدد = إدخال من المستخدم
+نهاية التكرار
+طباعة المجموع
+                </pre>
+
+                <div class="image-placeholder">
+                    مقارنة بين أنواع التكرار
+                    <div class="image_caption">[صورة: مخطط يوضح الاختلاف بين For وWhile وDo-While]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 40: البحث</h2>
+                <div class="chapter-desc">Searching — البحث عن عنصر في مجموعة من البيانات</div>
+            </div>
+            <div class="chapter-content">
+                <h3>ما هو البحث؟</h3>
+                <p>البحث عن عنصر معين في مجموعة من البيانات.</p>
+
+                <h3>أنواع البحث</h3>
+                <h4>البحث التسلسلي (Linear Search)</h4>
+                <p>فحص العناصر واحداً تلو الآخر حتى العثور على العنصر المطلوب أو الانتهاء من القائمة.</p>
+                <pre>
+لكل عنصر في القائمة
+    إذا كان العنصر يساوي القيمة المطلوبة
+        إرجاع موقع العنصر
+        إنهاء البحث
+إرجاع "غير موجود"
+                </pre>
+                <p><strong>المميزات:</strong> بسيط، يعمل على قوائم غير مرتبة.<br>
+                <strong>العيوب:</strong> بطيء في القوائم الكبيرة.</p>
+
+                <h4>البحث الثنائي (Binary Search)</h4>
+                <p>البحث في قائمة مرتبة عن طريق تقسيمها إلى نصفين بشكل متكرر.</p>
+                <pre>
+ابدأ = أول فهرس
+نهاية = آخر فهرس
+بينما ابدأ ≤ نهاية
+    وسط = (ابدأ + نهاية) ÷ 2
+    إذا كانت القيمة في الوسط تساوي المطلوب
+        إرجاع الوسط
+    إلا إذا كانت القيمة في الوسط أكبر من المطلوب
+        نهاية = وسط - 1
+    إلا
+        ابدأ = وسط + 1
+إرجاع "غير موجود"
+                </pre>
+                <p><strong>المميزات:</strong> سريع جداً في القوائم الكبيرة المرتبة.<br>
+                <strong>العيوب:</strong> يتطلب قائمة مرتبة مسبقاً.</p>
+
+                <div class="image-placeholder">
+                    مقارنة بين البحث التسلسلي والثنائي
+                    <div class="image_caption">[صورة: مخطط يوضح كيفية عمل البحث التسلسلي والبحث الثنائي]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 41: الترتيب</h2>
+                <div class="chapter-desc">Sorting — ترتيب عناصر قائمة حسب ترتيب معين</div>
+            </div>
+            <div class="chapter-content">
+                <h3>ما هو الترتيب؟</h3>
+                <p>ترتيب عناصر قائمة حسب ترتيب معين (تصاعدي أو تنازلي).</p>
+
+                <h3>أنواع الترتيب</h3>
+                <ul>
+                    <li>الترتيب بالاختيار <span class="term-en">(Selection Sort)</span></li>
+                    <li>الترتيب بالتبادل الفقاعي <span class="term-en">(Bubble Sort)</span></li>
+                    <li>الترتيب بالإدراج <span class="term-en">(Insertion Sort)</span></li>
+                </ul>
+
+                <h3>مثال على الترتيب بالاختيار</h3>
+                <p><strong>القائمة:</strong> [5, 2, 8, 1, 9]</p>
+                <p><strong>الخطوة 1:</strong> أصغر عنصر هو 1، ضعيه في البداية → [1, 2, 8, 5, 9]<br>
+                <strong>الخطوة 2:</strong> أصغر عنصر في الباقي هو 2، هو في مكانه → [1, 2, 8, 5, 9]<br>
+                <strong>الخطوة 3:</strong> أصغر عنصر في الباقي هو 5، ضعييه في المكان الثالث → [1, 2, 5, 8, 9]<br>
+                <strong>الخطوة 4:</strong> أصغر عنصر في الباقي هو 8، هو في مكانه → [1, 2, 5, 8, 9]<br>
+                <strong>النتيجة:</strong> [1, 2, 5, 8, 9]</p>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 42: تحليل كفاءة الحل</h2>
+                <div class="chapter-desc">Efficiency Analysis — تقييم مدى جودة الخوارزمية من حيث الوقت والذاكرة</div>
+            </div>
+            <div class="chapter-content">
+                <h3>ما هو تحليل الكفاءة؟</h3>
+                <p>تقييم مدى جودة الخوارزمية من حيث الوقت والذاكرة التي تستهلكها.</p>
+
+                <h3>تعقيد الوقت (Time Complexity)</h3>
+                <p>كمية الوقت الذي تستغرقه الخوارزمية كدالة لحجم المدخلات (n).</p>
+
+                <h3>notation الكبيرة O (Big O Notation)</h3>
+                <p>طريقة لوصف الحد الأعلى لوقت التشغيل.</p>
+                <table>
+                    <tr>
+                        <th>التعقيد</th>
+                        <th>الاسم</th>
+                        <th>مثال</th>
+                    </tr>
+                    <tr>
+                        <td>O(1)</td>
+                        <td>زمن ثابت</td>
+                        <td>الوصول لعنصر بمؤشر في مصفوفة</td>
+                    </tr>
+                    <tr>
+                        <td>O(log n)</td>
+                        <td>زمن لوغاريتمي</td>
+                        <td>البحث الثنائي</td>
+                    </tr>
+                    <tr>
+                        <td>O(n)</td>
+                        <td>زمن خطي</td>
+                        <td>البحث التسلسلي</td>
+                    </tr>
+                    <tr>
+                        <td>O(n log n)</td>
+                        <td>زمن خطي لوغاريتمي</td>
+                        <td>ترتيب سريع (Quick Sort)</td>
+                    </tr>
+                    <tr>
+                        <td>O(n²)</td>
+                        <td>زمن تربيعي</td>
+                        <td>الترتيب بالاختيار، الفقاعي</td>
+                    </tr>
+                    <tr>
+                        <td>O(2^n)</td>
+                        <td>زمن أسي</td>
+                        <td>حلول تقريبية لبعض المشاكل المعقدة</td>
+                    </tr>
+                </table>
+
+                <h3>مثال على المقارنة</h3>
+                <p>للقائمة التي تحتوي على 1,000,000 عنصر:<br>
+                • البحث التسلسلي O(n): حتى 1,000,000 عملية<br>
+                • البحث الثنائي O(log n): حوالي 20 عملية فقط</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PART 5 -->
+    <section id="part5">
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 43: معنى المخطط الانسيابي</h2>
+                <div class="chapter-desc">Flowchart — تمثيل مرئي لعملية أو خوارزمية باستخدام رموز موحدة</div>
+            </div>
+            <div class="chapter-content">
+                <h3>تعريف المخطط الانسيابي</h3>
+                <p>تمثيل مرئي لعملية أو خوارزمية باستخدام رموز موحدة وأسهم توضح اتجاه التنفيذ.</p>
+
+                <h3>استخدامات المخططات الانسيابية</h3>
+                <ul>
+                    <li>توثيق العمليات.</li>
+                    <li>تخطيط البرامج قبل كتابتها.</li>
+                    <li>شرح العمليات للآخرين.</li>
+                    <li>اكتشاف الأخطاء في المنطق قبل التنفيذ.</li>
+                </ul>
+
+                <h3>مزايا المخططات الانسيابية</h3>
+                <ul>
+                    <li>سهلة الفهم حتى لغير المبرمجين.</li>
+                    <li>توضح تسلسل الخطوات بوضوح.</li>
+                    <li>تساعد في تحديد نقاط القرار.</li>
+                    <li>تسهل التواصل بين أعضاء الفريق.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 44: الرموز الأساسية</h2>
+                <div class="chapter-desc">Basic Symbols — الرموز المستخدمة في المخططات الانسيابية</div>
+            </div>
+            <div class="chapter-content">
+                <table>
+                    <tr>
+                        <th>الرمز</th>
+                        <th>الشكل</th>
+                        <th>الاسم</th>
+                        <th>الاستخدام</th>
+                    </tr>
+                    <tr>
+                        <td>⬬</td>
+                        <td>بيضاوي</td>
+                        <td>بداية/نهاية</td>
+                        <td>بداية أو نهاية العملية</td>
+                    </tr>
+                    <tr>
+                        <td>⬭</td>
+                        <td>متوازي أضلاع</td>
+                        <td>إدخال/إخراج</td>
+                        <td>إدخال بيانات أو إخراج نتائج</td>
+                    </tr>
+                    <tr>
+                        <td>▭</td>
+                        <td>مستطيل</td>
+                        <td>عملية</td>
+                        <td>إجراء عملية حسابية أو منطقية</td>
+                    </tr>
+                    <tr>
+                        <td>◇</td>
+                        <td>معيني</td>
+                        <td>قرار</td>
+                        <td>نقطة فرعية تعتمد على شرط (نعم/لا)</td>
+                    </tr>
+                    <tr>
+                        <td>→</td>
+                        <td>سهم</td>
+                        <td>تدفق</td>
+                        <td>اتجاه تنفيذ العملية</td>
+                    </tr>
+                    <tr>
+                        <td>○</td>
+                        <td>دائرة صغيرة</td>
+                        <td>نقطة اتصال</td>
+                        <td>ربط أجزاء من المخطط في صفحات مختلفة</td>
+                    </tr>
+                </table>
+
+                <div class="image-placeholder">
+                    جدول الرموز مع الأشكال
+                    <div class="image_caption">[صورة: جدول يحتوي على جميع الرموز مع أشكالها وأسمائها]</div>
+                </div>
+
+                <h3>أمثلة على الرموز</h3>
+                <ul>
+                    <li><strong>بداية:</strong> بيضاوي مكتوب فيه "بدء".</li>
+                    <li><strong>إدخال:</strong> متوازي أضلاع مكتوب فيه "أدخل العمر".</li>
+                    <li><strong>عملية:</strong> مستطيل مكتوب فيه "المساحة = الطول × العرض".</li>
+                    <li><strong>قرار:</strong> معيني مكتوب فيه "هل العمر ≥ 18؟".</li>
+                    <li><strong>نهاية:</strong> بيضاوي مكتوب فيه "انتهاء".</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 45: الأسهم واتجاه التنفيذ</h2>
+                <div class="chapter-desc">Arrows & Flow Direction — اتجاه التدفق وقواعد الأسهم في المخططات</div>
+            </div>
+            <div class="chapter-content">
+                <h3>اتجاه التدفق</h3>
+                <p>عادةً يكون من الأعلى إلى الأسفل ومن اليسار إلى اليمين.</p>
+
+                <h3>قواعد الأسهم</h3>
+                <ul>
+                    <li>كل رمز يجب أن يكون له سهم دخل (ما عدا البداية).</li>
+                    <li>كل رمز يجب أن يكون له سهم خروج (ما عدا النهاية).</li>
+                    <li>قرارات "نعم/لا" يجب أن يكون لها سهمان خارجان.</li>
+                    <li>لا يجب أن تتقاطع الأسهم بشكل مربك.</li>
+                </ul>
+
+                <h3>مثال على اتجاه التدفق</h3>
+                <pre>
+[بدء] ↓
+[أدخل رقم] ↓
+[هل الرقم زوجي؟] → نعم → [اطبع "زوجي"] → [نهاية]
+       ↓ لا
+   [اطبع "فردي"] → [نهاية]
+                </pre>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 46: رسم خطوات البرنامج</h2>
+                <div class="chapter-desc">Drawing Program Steps — خطوات رسم مخطط انسيابي صحيح</div>
+            </div>
+            <div class="chapter-content">
+                <h3>خطوات رسم مخطط انسيابي</h3>
+                <ol>
+                    <li>تحديد بداية ونهاية العملية.</li>
+                    <li>تحديد المدخلات والمخرجات.</li>
+                    <li>كتابة خطوات المعالجة بالترتيب.</li>
+                    <li>تحديد نقاط القرار (الشروط).</li>
+                    <li>ربط الرموز بالأسهم.</li>
+                    <li>مراجعة المخطط والتأكد من عدم وجود أخطاء منطقية.</li>
+                </ol>
+
+                <h3>مثال: مخطط لحساب factorial عدد</h3>
+                <pre>
+[بدء]
+  ↓
+[أدخل عدد n]
+  ↓
+[المResult = 1, i = 1]
+  ↓
+[هل i ≤ n؟] → لا → [اطبع النتيجة] → [نهاية]
+  ↓ نعم
+[المResult = المResult × i]
+  ↓
+[i = i + 1]
+  ↓
+[العودة للسؤال]
+                </pre>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 47: تحويل المشكلة لمخطط</h2>
+                <div class="chapter-desc">Problem to Flowchart — تحويل المشكلات إلى مخططات انسيابية</div>
+            </div>
+            <div class="chapter-content">
+                <h3>مثال 1: التحقق من عدد زوجي أو فردي</h3>
+                <p><strong>المشكلة:</strong> اكتب خوارزمية تحدد إذا كان عدد معين زوجياً أم فردياً.</p>
+                <pre>
+[بدء]
+  ↓
+[أدخل عدد x]
+  ↓
+[هل x مقسوم على 2 يساوي 0؟] → نعم → [اطبع "زوجي"] → [نهاية]
+  ↓ لا
+[اطبع "فردي"]
+  ↓
+[نهاية]
+                </pre>
+
+                <h3>مثال 2: إيجاد أكبر عدد بين عددين</h3>
+                <p><strong>المشكلة:</strong> اكتب خوارزمية تقارن بين عددين وتطبع الأكبر.</p>
+                <pre>
+[بدء]
+  ↓
+[أدخل عددين أ و ب]
+  ↓
+[هل أ أكبر من ب؟] → نعم → [اطبع أ] → [نهاية]
+  ↓ لا
+[اطبع ب]
+  ↓
+[نهاية]
+                </pre>
+
+                <h3>مثال 3: حساب متوسط درجات طالب وتحديد النجاح أو الرسوب</h3>
+                <pre>
+[بدء]
+  ↓
+[أدخل ثلاث درجات]
+  ↓
+[المجموع = الدرجة1 + الدرجة2 + الدرجة3]
+  ↓
+[المتوسط = المجموع ÷ 3]
+  ↓
+[هل المتوسط ≥ 60؟] → نعم → [اطبع "ناجح"] → [نهاية]
+  ↓ لا
+[اطبع "راسب"]
+  ↓
+[نهاية]
+                </pre>
+
+                <div class="image-placeholder">
+                    مخططات انسيابية للأمثلة أعلاه
+                    <div class="image_caption">[صورة: ثلاثة مخططات انسيابية للأمثلة المذكورة]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>الفصل 48: تحويل المخطط إلى كود</h2>
+                <div class="chapter-desc">Flowchart to Code — تحويل المخطط الانسيابي إلى كود برمجي</div>
+            </div>
+            <div class="chapter-content">
+                <h3>من المخطط إلى لغة البرمجة</h3>
+                <p>كل رمز في المخطط يتوافق مع أمر أو مجموعة أوامر في لغة البرمجة.</p>
+
+                <table>
+                    <tr>
+                        <th>رمز المخطط</th>
+                        <th>الكود الوهمي (Pseudocode)</th>
+                        <th>مثال في Python</th>
+                    </tr>
+                    <tr>
+                        <td>بداية</td>
+                        <td>بداية البرنامج</td>
+                        <td><code>def main():</code></td>
+                    </tr>
+                    <tr>
+                        <td>إدخال</td>
+                        <td><code>x = إدخال()</code></td>
+                        <td><code>x = int(input())</code></td>
+                    </tr>
+                    <tr>
+                        <td>عملية</td>
+                        <td><code>x = x + 1</code></td>
+                        <td><code>x = x + 1</code></td>
+                    </tr>
+                    <tr>
+                        <td>قرار</td>
+                        <td><code>إذا كان الشرط صحيحاً:</code></td>
+                        <td><code>if x &gt; 0:</code></td>
+                    </tr>
+                    <tr>
+                        <td>إخراج</td>
+                        <td><code>اطبع(x)</code></td>
+                        <td><code>print(x)</code></td>
+                    </tr>
+                    <tr>
+                        <td>نهاية</td>
+                        <td>إنهاء البرنامج</td>
+                        <td><code>return</code></td>
+                    </tr>
+                </table>
+
+                <h3>مثال عملي: تحويل مخطط إلى كود</h3>
+                <p><strong>المخطط:</strong> حساب مساحة دائرة</p>
+                <pre>
+[بدء]
+  ↓
+[أدخل نصف القطر r]
+  ↓
+[المساحة = 3.14 × r × r]
+  ↓
+[اطبع المساحة]
+  ↓
+[نهاية]
+                </pre>
+
+                <h4>الكود الوهمي:</h4>
+                <pre>
+بدء
+  اكتب "أدخل نصف القطر: "
+  اقرأ r
+  المساحة = 3.14 * r * r
+  اكتب "المساحة = ", المساحة
+إنهاء
+                </pre>
+
+                <h4>الكود بلغة Python:</h4>
+                <pre>
+r = float(input("أدخل نصف القطر: "))
+المساحة = 3.14 * r * r
+print("المساحة =", المساحة)
+                </pre>
+
+                <h4>الكود بلغة C:</h4>
+                <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    float r, المساحة;
+    printf("أدخل نصف القطر: ");
+    scanf("%f", &r);
+    المساحة = 3.14 * r * r;
+    printf("المساحة = %.2f\n", المساحة);
+    return 0;
+}
+                </pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXERCISES -->
+    <section id="exercises">
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>التمارين العملية</h2>
+                <div class="chapter-desc">Exercises — تمارين عملية مع إجابات نموذجية لكل جزء</div>
+            </div>
+            <div class="chapter-content">
+
+                <h3>التمرين 1: أساسيات الكمبيوتر</h3>
+                <ol>
+                    <li>اذكر خمسة أمثلة على المكونات الصلبة وخمسة أمثلة على المكونات البرمجية.</li>
+                    <li>ما الفرق بين RAM وROM؟</li>
+                    <li>ما الفرق بين HDD وSSD؟</li>
+                    <li>لماذا نحتاج لنظام تشغيل؟</li>
+                    <li>ما الفرق بين نظام 32 بت و64 بت؟</li>
+                </ol>
+
+                <h3>التمرين 2: مهارات الكمبيوتر</h3>
+                <ol>
+                    <li>اكتب خمسة اختصارات لوحة مفاتيح مهمة في Windows.</li>
+                    <li>كيف تقوم بتثبيت برنامج جديد في Windows؟</li>
+                    <li>كيف تنشئ مجلد جديد على سطح المكتب؟</li>
+                    <li>ما هي خطوات النسخ الاحتياطي للملفات المهمة؟</li>
+                    <li>كيف تفتح موجه الأوامر (CMD) وما هي ثلاثة أوامر أساسية؟</li>
+                </ol>
+
+                <h3>التمرين 3: التفكير المنطقي</h3>
+                <ol>
+                    <li>حل اللغز التالي باستخدام الاستدلال الاستنباطي:
+                        <ul>
+                            <li>جميع المبرمجين يجيدون المنطق</li>
+                            <li>أحمد مبرمج</li>
+                            <li>هل أحمد يجيد المنطق؟</li>
+                        </ul>
+                    </li>
+                    <li>استخدم طريقة "5 لماذا" لتحليل مشكلة: "الهاتف المحمول ينفد شحنه بسرعة".</li>
+                    <li>قارن بين خيارين لشراء هاتف جديد باستخدام مصفوفة القرار.</li>
+                </ol>
+
+                <h3>التمرين 4: الخوارزميات</h3>
+                <ol>
+                    <li>اكتب خوارزمية لتحويل درجة الحرارة من مئوية إلى فهرنهايت.</li>
+                    <li>اكتب خوارزمية للتحقق إذا كان عدد معين أولياً أم لا.</li>
+                    <li>اكتب خوارزمية لطباعة الأرقام الزوجية من 1 إلى 100.</li>
+                    <li>قارن بين البحث التسلسلي والبحث الثنائي من حيث السرعة والشرط المسبق.</li>
+                </ol>
+
+                <h3>التمرين 5: المخططات الانسيابية</h3>
+                <ol>
+                    <li>ارسم مخططاً انسيابياً لحساب متوسط ثلاثة أرقام.</li>
+                    <li>ارسم مخططاً انسيابياً لتحديد إذا كان سنة معينة كبيسة أم لا.</li>
+                    <li>ارسم مخططاً انسيابياً لعملية سحب المال من الصراف الآلي (ATM).</li>
+                    <li>حول المخطط التالي إلى كود بلغة Python:
+                        <pre>
+[بدء]
+  ↓
+[أدخل عدد n]
+  ↓
+[المجموع = 0]
+  ↓
+[لـ i من 1 إلى n]
+  ↓
+[المجموع = المجموع + i]
+  ↓
+[اطبع المجموع]
+  ↓
+[نهاية]
+                        </pre>
+                    </li>
+                </ol>
+
+                <div class="exercise">
+                    <h4>الإجابات النموذجية</h4>
+                    <p><strong>التمرين 1:</strong><br>
+                    1. Hardware: لوحة المفاتيح، الشاشة، المعالج، الذاكرة، القرص الصلب. Software: نظام التشغيل، متصفح الإنترنت، معالج النصوص، برنامج مكافحة الفيروسات، مشغل الوسائط.<br>
+                    2. RAM متطايرة وسريعة وتستخدم للتشغيل المؤقت؛ ROM غير متطايرة وتستخدم لتعليمات النظام الأساسية.<br>
+                    3. HDD ميكانيكي وأبطأ وأرخص؛ SSD إلكتروني وأسرع وأغلى.<br>
+                    4. لإدارة مكونات الكمبيوتر وتوفير واجهة للمستخدم وتشغيل البرامج.<br>
+                    5. 32 بت يدعم حتى 4 غيغابايت RAM؛ 64 بت يدعم كميات أكبر وأداء أفضل.</p>
+
+                    <p><strong>التمرين 4:</strong><br>
+                    1. فهرنهايت = مئوية × 9/5 + 32<br>
+                    2. إذا كان العدد ≤ 1 ليس أولياً؛ إذا كان يقبل القسمة على أي عدد من 2 حتى جذر التربيعي ليس أولياً؛ وإلا أولياً.<br>
+                    3. لـ i من 2 إلى 100 بخطوة 2: اطبع i<br>
+                    4. البحث التسلسلي يعمل على أي قائمة لكنه أبطأ O(n); البحث الثنائي يتطلب قائمة مرتبة لكنه أسرع O(log n).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="glossary">
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>المصطلحات الهامة</h2>
+                <div class="chapter-desc">Glossary — جدول المصطلحات مع الترجمة والنطق</div>
+            </div>
+            <div class="chapter-content">
+                <table class="glossary-table">
+                    <tr>
+                        <th>المصطلح العربي</th>
+                        <th>المصطلح الإنجليزي</th>
+                        <th>النطق التقريبي</th>
+                    </tr>
+                    <tr>
+                        <td>كمبيوتر</td>
+                        <td>Computer</td>
+                        <td>كومبيووتر</td>
+                    </tr>
+                    <tr>
+                        <td>مكونات صلبة</td>
+                        <td>Hardware</td>
+                        <td>هاردوير</td>
+                    </tr>
+                    <tr>
+                        <td>مكونات برمجية</td>
+                        <td>Software</td>
+                        <td>سوفتوير</td>
+                    </tr>
+                    <tr>
+                        <td>المعالج المركزي</td>
+                        <td>CPU</td>
+                        <td>سي بي يو</td>
+                    </tr>
+                    <tr>
+                        <td>الذاكرة العشوائية</td>
+                        <td>RAM</td>
+                        <td>رام</td>
+                    </tr>
+                    <tr>
+                        <td>الذاكرة للقراءة فقط</td>
+                        <td>ROM</td>
+                        <td>روم</td>
+                    </tr>
+                    <tr>
+                        <td>القرص الصلب</td>
+                        <td>HDD</td>
+                        <td>إتش دي دي</td>
+                    </tr>
+                    <tr>
+                        <td>قرص الحالة الصلبة</td>
+                        <td>SSD</td>
+                        <td>إس إس دي</td>
+                    </tr>
+                    <tr>
+                        <td>لوحة الأم</td>
+                        <td>Motherboard</td>
+                        <td>ماذربورد</td>
+                    </tr>
+                    <tr>
+                        <td>بطاقة الرسومات</td>
+                        <td>GPU</td>
+                        <td>جي بي يو</td>
+                    </tr>
+                    <tr>
+                        <td>نظام التشغيل</td>
+                        <td>Operating System</td>
+                        <td>أوبرتينغ سيستم</td>
+                    </tr>
+                    <tr>
+                        <td>ويندوز</td>
+                        <td>Windows</td>
+                        <td>ويندوز</td>
+                    </tr>
+                    <tr>
+                        <td>لينكس</td>
+                        <td>Linux</td>
+                        <td>لينكس</td>
+                    </tr>
+                    <tr>
+                        <td>بت</td>
+                        <td>Bit</td>
+                        <td>بيت</td>
+                    </tr>
+                    <tr>
+                        <td>بايت</td>
+                        <td>Byte</td>
+                        <td>بايت</td>
+                    </tr>
+                    <tr>
+                        <td>كيلو بايت</td>
+                        <td>Kilobyte</td>
+                        <td>كيلو بايت</td>
+                    </tr>
+                    <tr>
+                        <td>ميغا بايت</td>
+                        <td>Megabyte</td>
+                        <td>ميغا بايت</td>
+                    </tr>
+                    <tr>
+                        <td>غيغا بايت</td>
+                        <td>Gigabyte</td>
+                        <td>غيغا بايت</td>
+                    </tr>
+                    <tr>
+                        <td>تيرا بايت</td>
+                        <td>Terabyte</td>
+                        <td>تيرا بايت</td>
+                    </tr>
+                    <tr>
+                        <td>واجهة مستخدم رسومية</td>
+                        <td>GUI</td>
+                        <td>جي يو آي</td>
+                    </tr>
+                    <tr>
+                        <td>واجهة سطر الأوامر</td>
+                        <td>CLI</td>
+                        <td>سي إل آي</td>
+                    </tr>
+                    <tr>
+                        <td>خوارزمية</td>
+                        <td>Algorithm</td>
+                        <td>ألغوريثم</td>
+                    </tr>
+                    <tr>
+                        <td>مخطط انسيابي</td>
+                        <td>Flowchart</td>
+                        <td>فلو تشارت</td>
+                    </tr>
+                    <tr>
+                        <td>خطأ</td>
+                        <td>Bug</td>
+                        <td>باج</td>
+                    </tr>
+                    <tr>
+                        <td>اكتشاف الأخطاء</td>
+                        <td>Debugging</td>
+                        <td>ديباغينغ</td>
+                    </tr>
+                    <tr>
+                        <td>إدخال</td>
+                        <td>Input</td>
+                        <td>إنبوت</td>
+                    </tr>
+                    <tr>
+                        <td>إخراج</td>
+                        <td>Output</td>
+                        <td>أوتوبوت</td>
+                    </tr>
+                    <tr>
+                        <td>معالجة</td>
+                        <td>Process</td>
+                        <td>بروسيس</td>
+                    </tr>
+                    <tr>
+                        <td>ملف</td>
+                        <td>File</td>
+                        <td>فايل</td>
+                    </tr>
+                    <tr>
+                        <td>مجلد</td>
+                        <td>Folder</td>
+                        <td>فولدر</td>
+                    </tr>
+                    <tr>
+                        <td>امتداد</td>
+                        <td>Extension</td>
+                        <td>إكستنشن</td>
+                    </tr>
+                    <tr>
+                        <td>عملية</td>
+                        <td>Process</td>
+                        <td>بروسيس</td>
+                    </tr>
+                    <tr>
+                        <td>مدير المهام</td>
+                        <td>Task Manager</td>
+                        <td>تاسك مانجر</td>
+                    </tr>
+                    <tr>
+                        <td>موجه الأوامر</td>
+                        <td>CMD</td>
+                        <td>سي إم دي</td>
+                    </tr>
+                    <tr>
+                        <td>نسخ احتياطي</td>
+                        <td>Backup</td>
+                        <td>باك أب</td>
+                    </tr>
+                    <tr>
+                        <td>استدلال استنباطي</td>
+                        <td>Deductive Reasoning</td>
+                        <td>ديدكتيف ريزونينغ</td>
+                    </tr>
+                    <tr>
+                        <td>استدلال استقرائي</td>
+                        <td>Inductive Reasoning</td>
+                        <td>إندكتيف ريزونينغ</td>
+                    </tr>
+                    <tr>
+                        <td>تحليل المشكلة</td>
+                        <td>Problem Analysis</td>
+                        <td>بروبلم أناليسيس</td>
+                    </tr>
+                    <tr>
+                        <td>تقسيم المشكلة</td>
+                        <td>Decomposition</td>
+                        <td>ديكومبوزيشن</td>
+                    </tr>
+                    <tr>
+                        <td>ترتيب الخطوات</td>
+                        <td>Sequencing</td>
+                        <td>سيكوانسينغ</td>
+                    </tr>
+                    <tr>
+                        <td>اتخاذ القرار</td>
+                        <td>Decision Making</td>
+                        <td>ديسيشن مييكينغ</td>
+                    </tr>
+                    <tr>
+                        <td>إيجاد الحلول</td>
+                        <td>Problem Solving</td>
+                        <td>بروبلم سولفنغ</td>
+                    </tr>
+                    <tr>
+                        <td>التفكير الرياضي</td>
+                        <td>Mathematical Thinking</td>
+                        <td>ماثماتيكال ثينكنغ</td>
+                    </tr>
+                    <tr>
+                        <td>أنماط وتسلسل</td>
+                        <td>Patterns & Sequences</td>
+                        <td>باترنز آند سيكوانسز</td>
+                    </tr>
+                    <tr>
+                        <td>بحث تسلسلي</td>
+                        <td>Linear Search</td>
+                        <td>لينيار سيرش</td>
+                    </tr>
+                    <tr>
+                        <td>بحث ثنائي</td>
+                        <td>Binary Search</td>
+                        <td>بيناري سيرش</td>
+                    </tr>
+                    <tr>
+                        <td>ترتيب</td>
+                        <td>Sorting</td>
+                        <td>سورتينغ</td>
+                    </tr>
+                    <tr>
+                        <td>تعقيد الوقت</td>
+                        <td>Time Complexity</td>
+                        <td>تايم كومبلكستي</td>
+                    </tr>
+                    <tr>
+                        <td>الnotation الكبيرة O</td>
+                        <td>Big O Notation</td>
+                        <td>بيغ أو نوتيشين</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>نهاية الكتاب</h2>
+        <p>تهانينا على إكمال هذا الكتاب! لقد تعلمت أساسيات الكمبيوتر، مهارات الاستخدام، التفكير المنطقي، الخوارزميات، والمخططات الانسيابية.</p>
+        <p><strong>الخطوات التالية المقترحة:</strong></p>
+        <ol>
+            <li>تعلم لغة برمجة واحدة (مثل Python أو JavaScript)</li>
+            <li>تدرب على حل المشكلات يومياً</li>
+            <li>اقرأ عن هياكل البيانات (Data Structures)</li>
+            <li>استكشف مجالات مثل تطوير الويب، تحليل البيانات، أو أمن المعلومات</li>
+        </ol>
+        <p>تذكر: التعلم المستمر والممارسة العملية هما مفتاح الإتقان.</p>
+        <p style="margin-top: 30px; opacity: 0.7;">تم إعداد هذا الكتاب بواسطة محمود — باني آلات تتنفس كود</p>
+    </footer>
+</div>
+
+<script>
+    function toggleAnswer(id) {
+        const answer = document.getElementById(id);
+        if (answer.classList.contains('show')) {
+            answer.classList.remove('show');
+        } else {
+            answer.classList.add('show');
+        }
+    }
+
+    // Smooth scrolling for nav links
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
