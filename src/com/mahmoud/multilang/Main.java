@@ -10,11 +10,9 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -34,14 +32,11 @@ public class Main extends Activity {
     private EditText editor;
     private TextView status;
     private TextView stats;
-    private Spinner langSpinner;
     private Uri currentUri;
+    private String currentLang = "Python";
 
     private static final int OPEN = 1;
     private static final int SAVE = 2;
-
-    private String[] langs = {"Python", "JavaScript", "HTML", "CSS", "C++", "Java", "PHP"};
-    private String[] exts = {".py", ".js", ".html", ".css", ".cpp", ".java", ".php"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,6 +50,7 @@ public class Main extends Activity {
         root.setPadding(16, 16, 16, 16);
         root.setBackgroundColor(0xFF121212);
 
+        // Top buttons row
         LinearLayout top = new LinearLayout(this);
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
@@ -70,13 +66,26 @@ public class Main extends Activity {
         top.addView(btnRun);
         root.addView(top);
 
-        langSpinner = new Spinner(this);
-        ArrayAdapter<String> ad = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, langs);
-        ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        langSpinner.setAdapter(ad);
-        root.addView(langSpinner);
+        // Language buttons row
+        LinearLayout langRow = new LinearLayout(this);
+        langRow.setOrientation(LinearLayout.HORIZONTAL);
+        langRow.setGravity(Gravity.CENTER_VERTICAL);
 
+        String[] langNames = {"Python", "JS", "HTML", "CSS", "C++", "Java", "PHP"};
+        int[] langColors = {0xFF3700B3, 0xFF03DAC6, 0xFFCF6679, 0xFF03DAC6, 0xFF3700B3, 0xFF03DAC6, 0xFFCF6679};
+
+        for (int i = 0; i < langNames.length; i++) {
+            final String lang = langNames[i];
+            Button b = makeButton(lang, langColors[i]);
+            b.setOnClickListener(v -> {
+                currentLang = lang;
+                status.setText("اللغة المختارة: " + currentLang);
+            });
+            langRow.addView(b);
+        }
+        root.addView(langRow);
+
+        // Editor
         editor = new EditText(this);
         editor.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -88,12 +97,14 @@ public class Main extends Activity {
         editor.setPadding(12, 12, 12, 12);
         root.addView(editor);
 
+        // Stats
         stats = new TextView(this);
         stats.setText("أسطر: 1 | كلمات: 0 | أحرف: 0");
         stats.setTextColor(0xFF03DAC6);
         stats.setGravity(Gravity.END);
         root.addView(stats);
 
+        // Status
         status = new TextView(this);
         status.setText("محرر أكواد متعدد اللغات — جاهز");
         status.setTextColor(0xFFBB86FC);
@@ -136,8 +147,7 @@ public class Main extends Activity {
                 Toast.makeText(Main.this, "اكتب كود أولاً", Toast.LENGTH_SHORT).show();
                 return;
             }
-            String lang = langs[langSpinner.getSelectedItemPosition()];
-            Toast.makeText(Main.this, "كود " + lang + " جاهز للتحرير — شغّله على الكمبيوتر", Toast.LENGTH_LONG).show();
+            Toast.makeText(Main.this, "كود " + currentLang + " جاهز للتحرير — شغّله على الكمبيوتر", Toast.LENGTH_LONG).show();
         });
 
         updateStats();
@@ -157,7 +167,17 @@ public class Main extends Activity {
         Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("*/*");
-        i.putExtra(Intent.EXTRA_TITLE, "كودي" + exts[langSpinner.getSelectedItemPosition()]);
+        String ext = ".txt";
+        switch (currentLang) {
+            case "Python": ext = ".py"; break;
+            case "JS": ext = ".js"; break;
+            case "HTML": ext = ".html"; break;
+            case "CSS": ext = ".css"; break;
+            case "C++": ext = ".cpp"; break;
+            case "Java": ext = ".java"; break;
+            case "PHP": ext = ".php"; break;
+        }
+        i.putExtra(Intent.EXTRA_TITLE, "كودي" + ext);
         startActivityForResult(i, SAVE);
     }
 
