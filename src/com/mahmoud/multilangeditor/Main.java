@@ -1,15 +1,9 @@
 package com.mahmoud.multilangeditor;
 
 import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Environment;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -21,9 +15,8 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.FileProvider;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -31,8 +24,9 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.util.Locale;
 
 public class Main extends Activity {
@@ -46,7 +40,7 @@ public class Main extends Activity {
     private Button newButton;
     private Button openButton;
 
-    private File currentFile = null;
+    private Uri currentUri = null;
     private boolean isChanged = false;
 
     private static final int REQUEST_OPEN_FILE = 1001;
@@ -61,21 +55,64 @@ public class Main extends Activity {
         super.onCreate(savedInstanceState);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
-        setContentView(R.layout.activity_main);
 
-        codeEditor = findViewById(R.id.codeEditor);
-        statusBar = findViewById(R.id.statusBar);
-        statsView = findViewById(R.id.statsView);
-        languageSpinner = findViewById(R.id.languageSpinner);
-        saveButton = findViewById(R.id.saveButton);
-        runButton = findViewById(R.id.runButton);
-        newButton = findViewById(R.id.newButton);
-        openButton = findViewById(R.id.openButton);
+        // بناء واجهة المستخدم برمجياً بدون XML
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(16, 16, 16, 16);
 
+        // شريط الأدوات العلوي
+        LinearLayout topBar = new LinearLayout(this);
+        topBar.setOrientation(LinearLayout.HORIZONTAL);
+        topBar.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        newButton = new Button(this);
+        newButton.setText("جديد");
+        openButton = new Button(this);
+        openButton.setText("فتح");
+        saveButton = new Button(this);
+        saveButton.setText("حفظ");
+        runButton = new Button(this);
+        runButton.setText("تشغيل");
+
+        topBar.addView(newButton);
+        topBar.addView(openButton);
+        topBar.addView(saveButton);
+        topBar.addView(runButton);
+
+        root.addView(topBar);
+
+        // اختيار اللغة
+        languageSpinner = new Spinner(this);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, languages);
         languageSpinner.setAdapter(adapter);
+        root.addView(languageSpinner);
 
-        codeEditor.addTextChangedListener(new TextWatcher() {
+        // محرر الكود
+        codeEditor = new EditText(this);
+        codeEditor.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                0, 1f));
+        codeEditor.setMinLines(20);
+        codeEditor.setHorizontallyScrolling(true);
+        codeEditor.setText("أهلاً بك في محرر الأكواد متعدد اللغات\nاكتب كودك هنا...");
+        root.addView(codeEditor);
+
+        // إحصائيات وحالة
+        statsView = new TextView(this);
+        statsView.setText("أسطر: 1 | كلمات: 0 | أحرف: 0");
+        root.addView(statsView);
+
+        statusBar = new TextView(this);
+        statusBar.setText("جاهز — محرر أكواد متعدد اللغات للمبتدئين");
+        root.addView(statusBar);
+
+        setContentView(root);
+
+        // الأحداث
+        codeEditor.addTextChangedListener(new android.text.TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
@@ -87,7 +124,7 @@ public class Main extends Activity {
             }
 
             @Override
-            public void afterTextChanged(Editable s) {}
+            public void afterTextChanged(android.text.Editable s) {}
         });
 
         newButton.setOnClickListener(v -> newFile());
@@ -100,16 +137,11 @@ public class Main extends Activity {
     }
 
     private void newFile() {
-        if (isChanged && !confirmDiscard()) return;
         codeEditor.setText("");
-        currentFile = null;
+        currentUri = null;
         isChanged = false;
         updateStats();
         updateStatus("ملف جديد");
-    }
-
-    private boolean confirmDiscard() {
-        return true; // يمكن إضافة مربع حوار هنا إذا لزم الأمر
     }
 
     private void openFile() {
@@ -120,8 +152,8 @@ public class Main extends Activity {
     }
 
     private void saveFile() {
-        if (currentFile != null) {
-            writeToFile(currentFile);
+        if (currentUri != null) {
+            writeToUri(currentUri);
         } else {
             saveAsFile();
         }
@@ -130,23 +162,50 @@ public class Main extends Activity {
     private void saveAsFile() {
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
-        String ext = languageExtensions[languageSpinner.getSelectedItemPosition()];
         intent.setType("*/*");
+        String ext = languageExtensions[languageSpinner.getSelectedItemPosition()];
         intent.putExtra(Intent.EXTRA_TITLE, "كودي" + ext);
         startActivityForResult(intent, REQUEST_SAVE_FILE);
     }
 
-    private void writeToFile(File file) {
+    private void writeToUri(Uri uri) {
         try {
-            BufferedWriter writer = new BufferedWriter(new FileWriter(file));
-            writer.write(codeEditor.getText().toString());
-            writer.close();
-            currentFile = file;
-            isChanged = false;
-            updateStatus("تم الحفظ في: " + file.getName());
-            Toast.makeText(this, "تم الحفظ بنجاح", Toast.LENGTH_SHORT).show();
+            OutputStream outputStream = getContentResolver().openOutputStream(uri);
+            if (outputStream != null) {
+                BufferedWriter writer = new BufferedWriter(new java.io.OutputStreamWriter(outputStream, "UTF-8"));
+                writer.write(codeEditor.getText().toString());
+                writer.close();
+                outputStream.close();
+                currentUri = uri;
+                isChanged = false;
+                updateStatus("تم الحفظ في: " + uri.toString());
+                Toast.makeText(this, "تم الحفظ بنجاح", Toast.LENGTH_SHORT).show();
+            }
         } catch (IOException e) {
             Toast.makeText(this, "فشل الحفظ: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void readFromUri(Uri uri) {
+        try {
+            InputStream inputStream = getContentResolver().openInputStream(uri);
+            if (inputStream != null) {
+                BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, "UTF-8"));
+                StringBuilder sb = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    sb.append(line).append("\n");
+                }
+                reader.close();
+                inputStream.close();
+                codeEditor.setText(sb.toString());
+                currentUri = uri;
+                isChanged = false;
+                updateStats();
+                updateStatus("تم فتح: " + uri.toString());
+            }
+        } catch (IOException e) {
+            Toast.makeText(this, "فشل فتح الملف: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -160,7 +219,6 @@ public class Main extends Activity {
         String lang = languageNamesEn[languageSpinner.getSelectedItemPosition()];
 
         if (lang.equals("python")) {
-            // محاكاة تشغيل بايثون (للعرض فقط، لا يمكن تشغيل بايثون حقيقي داخل APK بدون أدوات إضافية)
             Toast.makeText(this, "كود بايثون جاهز — انسخه وشغله على جهاز الكمبيوتر", Toast.LENGTH_LONG).show();
         } else {
             Toast.makeText(this, "اللغة " + lang + " مدعومة للتحرير — شغّلها على جهاز الكمبيوتر", Toast.LENGTH_LONG).show();
@@ -180,74 +238,17 @@ public class Main extends Activity {
     }
 
     @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == Activity.RESULT_OK && data != null) {
             Uri uri = data.getData();
             if (uri == null) return;
 
             if (requestCode == REQUEST_OPEN_FILE) {
-                try {
-                    BufferedReader reader = new BufferedReader(new FileReader(new File(uri.getPath())));
-                    StringBuilder sb = new StringBuilder();
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        sb.append(line).append("\n");
-                    }
-                    reader.close();
-                    codeEditor.setText(sb.toString());
-                    currentFile = new File(uri.getPath());
-                    isChanged = false;
-                    updateStats();
-                    updateStatus("تم فتح: " + currentFile.getName());
-                } catch (Exception e) {
-                    // محاولة قراءة عبر content resolver
-                    try {
-                        BufferedReader reader = new BufferedReader(new java.io.InputStreamReader(getContentResolver().openInputStream(uri)));
-                        StringBuilder sb = new StringBuilder();
-                        String line;
-                        while ((line = reader.readLine()) != null) {
-                            sb.append(line).append("\n");
-                        }
-                        reader.close();
-                        codeEditor.setText(sb.toString());
-                        currentFile = new File(uri.getPath());
-                        isChanged = false;
-                        updateStats();
-                        updateStatus("تم فتح: " + currentFile.getName());
-                    } catch (Exception ex) {
-                        Toast.makeText(this, "فشل فتح الملف: " + ex.getMessage(), Toast.LENGTH_LONG).show();
-                    }
-                }
+                readFromUri(uri);
             } else if (requestCode == REQUEST_SAVE_FILE) {
-                try {
-                    BufferedWriter writer = new BufferedWriter(new FileWriter(new File(uri.getPath())));
-                    writer.write(codeEditor.getText().toString());
-                    writer.close();
-                    currentFile = new File(uri.getPath());
-                    isChanged = false;
-                    updateStatus("تم الحفظ في: " + currentFile.getName());
-                    Toast.makeText(this, "تم الحفظ بنجاح", Toast.LENGTH_SHORT).show();
-                } catch (IOException e) {
-                    Toast.makeText(this, "فشل الحفظ: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                }
+                writeToUri(uri);
             }
         }
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.main_menu, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        int id = item.getItemId();
-        if (id == R.id.action_about) {
-            Toast.makeText(this, "MultiLang Code Editor — للمبتدئين\nبإعداد محمود — باني آلات تتنفس كود", Toast.LENGTH_LONG).show();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 }
