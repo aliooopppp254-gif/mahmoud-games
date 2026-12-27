@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.mahmoud.multilangeditor">
+    package="com.mahmoud.multilang">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application android:label="MultiLang Code Editor"
+    <application android:label="MultiLang Editor"
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
         android:hardwareAccelerated="true"
         android:allowBackup="false">
