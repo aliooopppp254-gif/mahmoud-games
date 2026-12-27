@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.mahmoud.codeeditorpro">
+    package="com.mahmoud.codetoexe">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application android:label="Code Editor Pro"
+    <application android:label="Code to EXE Builder"
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
         android:hardwareAccelerated="true"
         android:allowBackup="false">
